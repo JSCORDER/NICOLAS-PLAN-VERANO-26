@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NICOLÁS · PLAN VERANO 26 · RUGBY U16</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --neon-green:#00ff88;--neon-blue:#00d4ff;--neon-orange:#ff6b00;--neon-pink:#ff0080;
+  --neon-yellow:#ffe600;--dark-bg:#050a0f;--dark-card:#0d1a26;--dark-card2:#0a1520;
+  --dark-border:#1a3a52;--text-main:#e8f4ff;--text-dim:#6a9ab5;--text-muted:#3d6a85;
+  --red-alert:#ff3a3a;--purple:#a855f7;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Rajdhani',sans-serif;background:var(--dark-bg);color:var(--text-main);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;z-index:9999}
+.grid-bg{position:fixed;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(rgba(0,212,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+/* HERO */
+.hero{position:relative;background:linear-gradient(135deg,#020810 0%,#0a1a2e 40%,#050f1c 100%);border-bottom:2px solid var(--neon-blue);overflow:hidden;z-index:1}
+.hero::before{content:'RUGBY';position:absolute;font-family:'Orbitron',sans-serif;font-size:18vw;font-weight:900;color:rgba(0,212,255,.03);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;letter-spacing:.2em}
+.hero-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,136,.08) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none}
+.hero-inner{position:relative;z-index:2;padding:2rem 1.5rem 1.5rem;max-width:980px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center}
+@media(max-width:560px){.hero-inner{grid-template-columns:1fr}}
+.player-frame{position:relative;width:110px;height:110px;flex-shrink:0}
+.player-frame::before{content:'';position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--neon-green),var(--neon-blue),var(--neon-pink),var(--neon-green));animation:spin 4s linear infinite;z-index:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.player-frame img{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--dark-card);border:3px solid var(--dark-bg)}
+.hero-badge-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.hbadge{font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:2px;padding:3px 10px;border-radius:2px;text-transform:uppercase;font-weight:700}
+.hbadge-green{background:rgba(0,255,136,.15);color:var(--neon-green);border:1px solid var(--neon-green)}
+.hbadge-blue{background:rgba(0,212,255,.12);color:var(--neon-blue);border:1px solid rgba(0,212,255,.4)}
+.hbadge-orange{background:rgba(255,107,0,.15);color:var(--neon-orange);border:1px solid var(--neon-orange)}
+.hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,5vw,2.8rem);font-weight:900;line-height:1;color:white;text-shadow:0 0 30px rgba(0,255,136,.4);margin-bottom:4px}
+.hero h1 span{color:var(--neon-green)}
+.hero-sub{font-family:'Rajdhani',sans-serif;font-size:.85rem;color:var(--text-dim);letter-spacing:1px;margin-bottom:1rem}
+.hero-nums{display:flex;gap:1.5rem;flex-wrap:wrap}
+.hero-num-val{font-family:'Orbitron',sans-serif;font-size:1.1rem;font-weight:900;line-height:1}
+.hero-num-lbl{font-family:'Orbitron',sans-serif;font-size:.55rem;color:var(--text-muted);letter-spacing:1.5px;margin-top:2px}
+/* FIFA ROW */
+.fifa-row{background:linear-gradient(90deg,#020c15,#041020,#020c15);border-top:1px solid rgba(0,212,255,.2);border-bottom:2px solid rgba(0,255,136,.3);display:flex;justify-content:center;gap:0;flex-wrap:wrap;position:relative;z-index:1}
+.fifa-stat{padding:10px 18px;text-align:center;border-right:1px solid rgba(0,212,255,.1)}
+.fifa-stat:last-child{border-right:none}
+.fifa-num{font-family:'Orbitron',sans-serif;font-size:1.5rem;font-weight:900;color:var(--neon-yellow);line-height:1;text-shadow:0 0 10px rgba(255,230,0,.5)}
+.fifa-lbl{font-size:.58rem;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;font-family:'Orbitron',sans-serif;margin-top:2px}
+/* TABS */
+.tab-nav{background:var(--dark-card2);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--dark-border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{font-family:'Orbitron',sans-serif;font-weight:600;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);background:none;border:none;padding:14px 16px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s;position:relative}
+.tab-btn:hover{color:var(--neon-blue)}
+.tab-btn.active{color:var(--neon-green);border-bottom-color:var(--neon-green);background:rgba(0,255,136,.04)}
+.tab-btn.active::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--neon-green);box-shadow:0 0 8px var(--neon-green)}
+/* LAYOUT */
+.main{padding:1.5rem 1.1rem;max-width:980px;margin:0 auto;position:relative;z-index:1}
+.section{display:none}
+.section.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+/* SECTION HEADER */
+.sec-header{font-family:'Orbitron',sans-serif;font-size:.95rem;font-weight:700;color:var(--neon-blue);letter-spacing:2px;text-transform:uppercase;margin:1.5rem 0 1rem;display:flex;align-items:center;gap:12px}
+.sec-header:first-child{margin-top:0}
+.sec-header::before{content:'';display:block;width:20px;height:2px;background:linear-gradient(90deg,var(--neon-blue),transparent);flex-shrink:0}
+.sec-header::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--dark-border),transparent)}
+/* CARD */
+.card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:8px;padding:1.1rem;margin-bottom:.8rem;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--neon-blue),transparent)}
+.card-title{font-family:'Orbitron',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--neon-blue);margin-bottom:.7rem}
+.card p{color:var(--text-dim);font-size:.88rem;line-height:1.65;margin-bottom:.4rem}
+.card p:last-child{margin-bottom:0}
+.card strong{color:var(--text-main)}
+/* ALERTS */
+.alert{background:rgba(255,107,0,.08);border:1px solid rgba(255,107,0,.3);border-left:3px solid var(--neon-orange);border-radius:6px;padding:.9rem 1rem;margin-bottom:.8rem;font-size:.86rem;color:#d4a87a;line-height:1.6}
+.alert strong{color:var(--neon-orange);display:block;margin-bottom:3px;font-family:'Orbitron',sans-serif;font-size:.72rem;letter-spacing:1px}
+.alert-green{background:rgba(0,255,136,.06);border-color:rgba(0,255,136,.3);border-left-color:var(--neon-green);color:#7dcca3}
+.alert-green strong{color:var(--neon-green)}
+.alert-blue{background:rgba(0,212,255,.06);border-color:rgba(0,212,255,.3);border-left-color:var(--neon-blue);color:#7abfd4}
+.alert-blue strong{color:var(--neon-blue)}
+.alert-red{background:rgba(255,58,58,.07);border-color:rgba(255,58,58,.3);border-left-color:var(--red-alert);color:#d47a7a}
+.alert-red strong{color:var(--red-alert)}
+.alert-purple{background:rgba(168,85,247,.07);border-color:rgba(168,85,247,.3);border-left-color:var(--purple);color:#c4a0e8}
+.alert-purple strong{color:var(--purple)}
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+@media(max-width:580px){.two-col{grid-template-columns:1fr}}
+/* PILLS */
+.pill{display:inline-block;font-family:'Orbitron',sans-serif;font-size:.58rem;font-weight:700;padding:3px 10px;border-radius:2px;letter-spacing:1px;text-transform:uppercase}
+.pill-green{background:rgba(0,255,136,.1);color:var(--neon-green);border:1px solid rgba(0,255,136,.3)}
+.pill-blue{background:rgba(0,212,255,.1);color:var(--neon-blue);border:1px solid rgba(0,212,255,.3)}
+.pill-orange{background:rgba(255,107,0,.1);color:var(--neon-orange);border:1px solid rgba(255,107,0,.3)}
+.pill-red{background:rgba(255,58,58,.1);color:var(--red-alert);border:1px solid rgba(255,58,58,.3)}
+.pill-purple{background:rgba(168,85,247,.1);color:var(--purple);border:1px solid rgba(168,85,247,.3)}
+.pill-yellow{background:rgba(255,230,0,.1);color:var(--neon-yellow);border:1px solid rgba(255,230,0,.3)}
+.pill-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+/* FASE ACCORDION */
+.fase-wrap{margin-bottom:.6rem}
+.fase-header{display:flex;align-items:center;justify-content:space-between;background:var(--dark-card);border:1px solid var(--dark-border);border-radius:8px;padding:12px 16px;cursor:pointer;user-select:none;transition:all .2s;position:relative;overflow:hidden}
+.fase-header::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--neon-green),var(--neon-blue),transparent);opacity:0;transition:opacity .2s}
+.fase-header:hover::before,.fase-header.open::before{opacity:1}
+.fase-header:hover,.fase-header.open{border-color:rgba(0,212,255,.4);background:rgba(0,212,255,.05)}
+.fase-header.open{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.fase-label{font-family:'Orbitron',sans-serif;font-weight:700;font-size:.85rem;color:var(--text-main)}
+.fase-meta{font-size:.75rem;color:var(--text-dim);font-family:'Rajdhani',sans-serif;margin-top:2px;letter-spacing:.5px}
+.fase-right{display:flex;align-items:center;gap:8px}
+.fase-badge{font-family:'Orbitron',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:2px;background:rgba(0,255,136,.1);color:var(--neon-green);border:1px solid rgba(0,255,136,.3);white-space:nowrap}
+.fase-badge.blue{background:rgba(0,212,255,.1);color:var(--neon-blue);border-color:rgba(0,212,255,.3)}
+.fase-badge.purple{background:rgba(168,85,247,.1);color:var(--purple);border-color:rgba(168,85,247,.3)}
+.fase-badge.orange{background:rgba(255,107,0,.1);color:var(--neon-orange);border-color:rgba(255,107,0,.3)}
+.fase-chevron{color:var(--text-muted);font-size:.8rem;transition:transform .25s;margin-left:8px}
+.fase-header.open .fase-chevron{transform:rotate(180deg)}
+.fase-body{background:rgba(13,26,38,.7);border:1px solid rgba(0,212,255,.15);border-top:none;border-radius:0 0 8px 8px;padding:0 16px 16px;display:none;margin-bottom:0}
+.fase-body.open{display:block}
+/* WEEK SCHEDULE */
+.week-schedule{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 8px}
+.day-pill{font-family:'Orbitron',sans-serif;font-size:.58rem;font-weight:700;padding:4px 10px;border-radius:3px;letter-spacing:.5px;white-space:nowrap}
+.dp-gym{background:rgba(0,255,136,.1);color:var(--neon-green);border:1px solid rgba(0,255,136,.3)}
+.dp-cardio{background:rgba(255,107,0,.1);color:var(--neon-orange);border:1px solid rgba(255,107,0,.3)}
+.dp-rest{background:rgba(106,154,181,.08);color:var(--text-muted);border:1px solid rgba(106,154,181,.15)}
+.dp-trx{background:rgba(168,85,247,.1);color:var(--purple);border:1px solid rgba(168,85,247,.3)}
+.dp-potencia{background:rgba(255,58,58,.1);color:var(--red-alert);border:1px solid rgba(255,58,58,.3)}
+.dp-pool{background:rgba(0,212,255,.1);color:var(--neon-blue);border:1px solid rgba(0,212,255,.3)}
+.dp-campo{background:rgba(255,230,0,.08);color:var(--neon-yellow);border:1px solid rgba(255,230,0,.3)}
+.dp-plio{background:rgba(255,0,128,.1);color:var(--neon-pink);border:1px solid rgba(255,0,128,.3)}
+/* SESSION */
+.sesion{background:rgba(5,10,15,.8);border:1px solid rgba(0,212,255,.1);border-radius:6px;padding:12px;margin-top:12px}
+.sesion-title{font-family:'Orbitron',sans-serif;font-weight:700;font-size:.68rem;color:var(--neon-blue);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.s-badge{font-family:'Orbitron',sans-serif;font-size:.55rem;padding:2px 8px;border-radius:2px;font-weight:700;letter-spacing:.5px}
+.sb-gym{background:rgba(0,255,136,.1);color:var(--neon-green);border:1px solid rgba(0,255,136,.25)}
+.sb-cardio{background:rgba(255,107,0,.1);color:var(--neon-orange);border:1px solid rgba(255,107,0,.25)}
+.sb-trx{background:rgba(168,85,247,.1);color:var(--purple);border:1px solid rgba(168,85,247,.25)}
+.sb-potencia{background:rgba(255,58,58,.1);color:var(--red-alert);border:1px solid rgba(255,58,58,.25)}
+.sb-movil{background:rgba(0,212,255,.1);color:var(--neon-blue);border:1px solid rgba(0,212,255,.25)}
+.sb-plio{background:rgba(255,0,128,.1);color:var(--neon-pink);border:1px solid rgba(255,0,128,.25)}
+.calentamiento{font-size:.8rem;color:var(--text-dim);background:rgba(255,107,0,.05);border-left:2px solid var(--neon-orange);border-radius:0 4px 4px 0;padding:7px 10px;margin-bottom:10px;line-height:1.55}
+.calentamiento strong{color:var(--neon-orange);display:block;margin-bottom:2px;font-family:'Orbitron',sans-serif;font-size:.63rem;letter-spacing:1px}
+/* EXERCISE TABLE */
+.ex-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.ex-table th{font-family:'Orbitron',sans-serif;font-weight:600;font-size:.58rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);text-align:left;padding:5px 8px;border-bottom:1px solid rgba(0,212,255,.1);background:rgba(0,0,0,.2)}
+.ex-table td{padding:7px 8px;vertical-align:top;border-bottom:1px solid rgba(0,212,255,.06);color:var(--text-dim);line-height:1.4}
+.ex-table tr:last-child td{border-bottom:none}
+.ex-table tr:hover td{background:rgba(0,212,255,.03)}
+.ex-name-cell{font-weight:600;color:var(--text-main);font-family:'Rajdhani',sans-serif;font-size:.9rem}
+.ex-serie{font-family:'Orbitron',sans-serif;font-weight:700;color:var(--neon-green);font-size:.75rem;white-space:nowrap}
+.ex-peso{font-family:'Orbitron',sans-serif;color:var(--neon-yellow);font-weight:600;font-size:.7rem;white-space:nowrap}
+.demo-link{display:inline-flex;align-items:center;gap:3px;background:rgba(0,255,136,.08);color:var(--neon-green);text-decoration:none;font-family:'Orbitron',sans-serif;font-weight:600;font-size:.58rem;letter-spacing:1px;padding:3px 9px;border-radius:3px;border:1px solid rgba(0,255,136,.25);white-space:nowrap;transition:all .15s}
+.demo-link:hover{background:rgba(0,255,136,.18);border-color:var(--neon-green)}
+.demo-link::before{content:'▶';font-size:.5rem}
+/* BULLET LIST */
+.bullet-list{list-style:none;font-size:.85rem;color:var(--text-dim);line-height:1.8}
+.bullet-list li{padding-left:18px;position:relative}
+.bullet-list li::before{content:'›';position:absolute;left:0;color:var(--neon-green);font-size:1rem;top:-1px}
+.bullet-list a{color:var(--neon-blue);text-decoration:none;border-bottom:1px dotted rgba(0,212,255,.4)}
+.bullet-list a:hover{color:var(--neon-green)}
+/* EX GUIDE */
+.ex-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.2rem}
+.filter-btn{font-family:'Orbitron',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:3px;border:1px solid var(--dark-border);background:var(--dark-card);color:var(--text-muted);cursor:pointer;transition:all .15s}
+.filter-btn:hover{border-color:rgba(0,212,255,.4);color:var(--neon-blue)}
+.filter-btn.active{background:rgba(0,255,136,.1);border-color:var(--neon-green);color:var(--neon-green)}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.8rem}
+.ex-card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:8px;overflow:hidden;transition:border-color .2s,transform .2s}
+.ex-card:hover{border-color:rgba(0,212,255,.4);transform:translateY(-2px)}
+.ex-visual{height:76px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;position:relative}
+.ev-fuerza{background:linear-gradient(135deg,rgba(0,255,136,.08),rgba(0,255,136,.03))}
+.ev-velocidad{background:linear-gradient(135deg,rgba(255,58,58,.1),rgba(255,58,58,.03))}
+.ev-core{background:linear-gradient(135deg,rgba(0,212,255,.08),rgba(0,212,255,.03))}
+.ev-cuello{background:linear-gradient(135deg,rgba(255,230,0,.08),rgba(255,230,0,.03))}
+.ev-trx{background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(168,85,247,.03))}
+.ev-movil{background:linear-gradient(135deg,rgba(255,107,0,.08),rgba(255,107,0,.03))}
+.ev-plio{background:linear-gradient(135deg,rgba(255,0,128,.1),rgba(255,0,128,.03))}
+.ex-body{padding:12px 14px 14px}
+.ex-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.05rem;color:white;margin-bottom:5px}
+.ex-tag{display:inline-block;font-family:'Orbitron',sans-serif;font-size:.55rem;font-weight:700;padding:2px 8px;border-radius:2px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.et-fuerza{background:rgba(0,255,136,.1);color:var(--neon-green);border:1px solid rgba(0,255,136,.25)}
+.et-velocidad{background:rgba(255,58,58,.1);color:var(--red-alert);border:1px solid rgba(255,58,58,.25)}
+.et-core{background:rgba(0,212,255,.1);color:var(--neon-blue);border:1px solid rgba(0,212,255,.25)}
+.et-cuello{background:rgba(255,230,0,.1);color:var(--neon-yellow);border:1px solid rgba(255,230,0,.25)}
+.et-trx{background:rgba(168,85,247,.1);color:var(--purple);border:1px solid rgba(168,85,247,.25)}
+.et-movil{background:rgba(255,107,0,.1);color:var(--neon-orange);border:1px solid rgba(255,107,0,.25)}
+.et-plio{background:rgba(255,0,128,.1);color:var(--neon-pink);border:1px solid rgba(255,0,128,.25)}
+.ex-desc{font-size:.82rem;color:var(--text-dim);line-height:1.6;margin-bottom:8px}
+.ex-section{font-size:.8rem;color:var(--text-dim);line-height:1.55;margin-bottom:6px}
+.ex-section strong{color:var(--text-main)}
+.ex-notice{background:rgba(255,107,0,.07);border-left:2px solid var(--neon-orange);padding:6px 10px;border-radius:0 4px 4px 0;font-size:.78rem;color:#c4956a;margin:8px 0;font-style:italic}
+.ex-demo-link{display:inline-flex;align-items:center;gap:4px;font-family:'Orbitron',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:1px;color:var(--neon-blue);text-decoration:none;margin-top:4px;padding:5px 12px;border:1px solid rgba(0,212,255,.3);border-radius:3px;background:rgba(0,212,255,.05);transition:all .15s}
+.ex-demo-link:hover{background:rgba(0,212,255,.12);border-color:var(--neon-blue)}
+/* TÉCNICA */
+.tecnica-card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:8px;overflow:hidden;margin-bottom:.8rem}
+.tecnica-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;cursor:pointer;transition:background .15s;position:relative}
+.tecnica-header::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--neon-orange)}
+.tecnica-header:hover{background:rgba(255,107,0,.04)}
+.tecnica-title{font-family:'Orbitron',sans-serif;font-weight:700;font-size:.72rem;color:var(--neon-orange);letter-spacing:1px}
+.tecnica-subtitle{font-size:.78rem;color:var(--text-muted);margin-top:2px}
+.tecnica-body{padding:0 16px;display:none;border-top:1px solid rgba(255,107,0,.1)}
+.tecnica-body.open{display:block;padding:14px 16px}
+.step-list{list-style:none;counter-reset:step}
+.step-list li{counter-increment:step;display:flex;gap:12px;margin-bottom:10px;font-size:.85rem;color:var(--text-dim);line-height:1.6}
+.step-list li::before{content:counter(step);font-family:'Orbitron',sans-serif;font-weight:900;font-size:1rem;color:var(--neon-orange);min-width:24px;line-height:1.4}
+/* MOVILIDAD SECTION */
+.movil-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.8rem;margin-bottom:.9rem}
+.movil-card{background:var(--dark-card);border:1px solid rgba(255,107,0,.2);border-radius:8px;overflow:hidden;transition:border-color .2s,transform .2s}
+.movil-card:hover{border-color:rgba(255,107,0,.5);transform:translateY(-2px)}
+.movil-top{height:60px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;background:linear-gradient(135deg,rgba(255,107,0,.1),rgba(255,107,0,.03))}
+.movil-body{padding:10px 13px 13px}
+.movil-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;color:var(--neon-orange);margin-bottom:4px}
+.movil-text{font-size:.8rem;color:var(--text-dim);line-height:1.55}
+.movil-how{font-size:.78rem;color:var(--text-main);margin-top:6px;background:rgba(255,107,0,.05);border-radius:4px;padding:6px 8px;border-left:2px solid var(--neon-orange)}
+/* PLIOMETRÍA SECTION */
+.plio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.8rem;margin-bottom:.9rem}
+.plio-card{background:var(--dark-card);border:1px solid rgba(255,0,128,.2);border-radius:8px;overflow:hidden;transition:border-color .2s,transform .2s;position:relative}
+.plio-card:hover{border-color:rgba(255,0,128,.5);transform:translateY(-2px)}
+.plio-card::after{content:'';position:absolute;top:0;right:0;width:60px;height:60px;background:radial-gradient(circle,rgba(255,0,128,.08) 0%,transparent 70%);pointer-events:none}
+.plio-top{height:70px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;background:linear-gradient(135deg,rgba(255,0,128,.1),rgba(255,0,128,.03))}
+.plio-body{padding:10px 13px 14px}
+.plio-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.05rem;color:white;margin-bottom:3px}
+.plio-level{font-family:'Orbitron',sans-serif;font-size:.55rem;font-weight:700;padding:2px 8px;border-radius:2px;letter-spacing:1px;background:rgba(255,0,128,.1);color:var(--neon-pink);border:1px solid rgba(255,0,128,.3);display:inline-block;margin-bottom:6px}
+.plio-desc{font-size:.8rem;color:var(--text-dim);line-height:1.55;margin-bottom:8px}
+.plio-how{font-size:.78rem;color:var(--text-main);background:rgba(255,0,128,.05);border-radius:4px;padding:6px 8px;border-left:2px solid var(--neon-pink);margin-bottom:6px}
+.plio-nota{font-size:.75rem;color:#c4956a;font-style:italic;background:rgba(255,107,0,.06);border-radius:4px;padding:5px 8px}
+/* XP BARS */
+.xp-section{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:8px;padding:1.2rem;margin-bottom:.8rem}
+.xp-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.xp-row:last-child{margin-bottom:0}
+.xp-label{font-family:'Orbitron',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:1px;color:var(--text-dim);min-width:110px}
+.xp-bar{flex:1;height:8px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
+.xp-fill{height:100%;border-radius:4px;position:relative}
+.xp-fill::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2));animation:shimmer 2s ease-in-out infinite}
+@keyframes shimmer{0%,100%{opacity:0}50%{opacity:1}}
+.xp-num{font-family:'Orbitron',sans-serif;font-size:.7rem;font-weight:700;min-width:35px;text-align:right}
+.xp-green{background:linear-gradient(90deg,rgba(0,255,136,.8),var(--neon-green))}
+.xp-blue{background:linear-gradient(90deg,rgba(0,212,255,.8),var(--neon-blue))}
+.xp-orange{background:linear-gradient(90deg,rgba(255,107,0,.8),var(--neon-orange))}
+.xp-red{background:linear-gradient(90deg,rgba(255,58,58,.8),var(--red-alert))}
+.xp-yellow{background:linear-gradient(90deg,rgba(255,230,0,.8),var(--neon-yellow))}
+.xp-purple{background:linear-gradient(90deg,rgba(168,85,247,.8),var(--purple))}
+.xp-pink{background:linear-gradient(90deg,rgba(255,0,128,.8),var(--neon-pink))}
+/* NUTRI */
+.nutri-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.8rem;margin-bottom:.9rem}
+.nutri-card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:8px;padding:1rem;text-align:center;position:relative;overflow:hidden}
+.nutri-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--neon-green),transparent)}
+.nutri-icon{font-size:2rem;margin-bottom:6px}
+.nutri-num{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.3rem;color:var(--neon-green);line-height:1;text-shadow:0 0 10px rgba(0,255,136,.4)}
+.nutri-title{font-family:'Orbitron',sans-serif;font-size:.62rem;color:var(--neon-blue);text-transform:uppercase;letter-spacing:1px;margin:4px 0}
+.nutri-text{font-size:.75rem;color:var(--text-muted);line-height:1.5}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.7rem;margin-bottom:.9rem}
+.menu-day{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:8px;overflow:hidden}
+.menu-day-header{font-family:'Orbitron',sans-serif;font-weight:800;font-size:.65rem;text-transform:uppercase;letter-spacing:2px;background:linear-gradient(90deg,rgba(0,255,136,.15),rgba(0,212,255,.08));color:var(--neon-green);padding:6px 12px;border-bottom:1px solid rgba(0,255,136,.15)}
+.menu-day-body{padding:8px 12px;font-size:.8rem;color:var(--text-dim);line-height:1.6}
+.menu-day-body strong{color:var(--text-main);font-family:'Rajdhani',sans-serif;font-weight:700}
+.salsa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.7rem;margin-bottom:.9rem}
+.salsa-card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:8px;padding:1rem}
+.salsa-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;color:var(--neon-orange);margin-bottom:6px}
+.salsa-text{font-size:.8rem;color:var(--text-muted);line-height:1.55}
+/* CHECKLIST */
+.checklist{list-style:none}
+.checklist li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid rgba(0,212,255,.06);font-size:.85rem;color:var(--text-dim);line-height:1.5}
+.checklist li:last-child{border-bottom:none}
+.checklist .chk{width:20px;height:20px;border-radius:50%;background:rgba(0,255,136,.1);color:var(--neon-green);border:1px solid rgba(0,255,136,.3);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;margin-top:1px;font-family:'Orbitron',sans-serif}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<!-- HERO -->
+<div class="hero">
+<div class="hero-glow"></div>
+<div class="hero-inner">
+<div class="player-frame">
+<img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/4QMQRXhpZgAATU0AKgAAAAgABAE7AAIAAAAXAAABSodpAAQAAAABAAABYpydAAEAAAAuAAAC2uocAAcAAAEMAAAAPgAAAAAc6gAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASmF2aWVyIFNhbmNoZXogQ29yZGVybwAAAAWQAwACAAAAFAAAArCQBAACAAAAFAAAAsSSkQACAAAAAzU5AACSkgACAAAAAzU5AADqHAAHAAABDAAAAaQAAAAAHOoAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADIwMjY6MDY6MDQgMDk6NTM6MzYAMjAyNjowNjowNCAwOTo1MzozNgAAAEoAYQB2AGkAZQByACAAUwBhAG4AYwBoAGUAegAgAEMAbwByAGQAZQByAG8AAAD/4QQpaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLwA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIvPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSJ1dWlkOmZhZjViZGQ1LWJhM2QtMTFkYS1hZDMxLWQzM2Q3NTE4MmYxYiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIj48eG1wOkNyZWF0ZURhdGU+MjAyNi0wNi0wNFQwOTo1MzozNi41OTI8L3htcDpDcmVhdGVEYXRlPjwvcmRmOkRlc2NyaXB0aW9uPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSJ1dWlkOmZhZjViZGQ1LWJhM2QtMTFkYS1hZDMxLWQzM2Q3NTE4MmYxYiIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIj48ZGM6Y3JlYXRvcj48cmRmOlNlcSB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6bGk+SmF2aWVyIFNhbmNoZXogQ29yZGVybzwvcmRmOmxpPjwvcmRmOlNlcT4NCgkJCTwvZGM6Y3JlYXRvcj48L3JkZjpEZXNjcmlwdGlvbj48L3JkZjpSREY+PC94OnhtcG1ldGE+DQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAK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" alt="Nicolás">
+</div>
+<div>
+<div class="hero-badge-row">
+<span class="hbadge hbadge-green">Selección Madrid 🏆 Campeón España</span>
+<span class="hbadge hbadge-blue">ARU 26-27 U16</span>
+<span class="hbadge hbadge-orange">9 / 10</span>
+</div>
+<h1>NICOLÁS<br><span>PLAN VERANO 26</span></h1>
+<p class="hero-sub">160 CM · 55 KG · 14 AÑOS · POSICIÓN 9/10 · PRIMERA VEZ EN GIMNASIO</p>
+<div class="hero-nums">
+<div><div class="hero-num-val" style="color:var(--neon-green);text-shadow:0 0 10px rgba(0,255,136,.5)">JUN–AGO</div><div class="hero-num-lbl">PERÍODO</div></div>
+<div><div class="hero-num-val" style="color:var(--neon-yellow);text-shadow:0 0 10px rgba(255,230,0,.4)">4 FASES</div><div class="hero-num-lbl">PLAN</div></div>
+<div><div class="hero-num-val" style="color:var(--neon-blue);text-shadow:0 0 10px rgba(0,212,255,.4)">9–10H</div><div class="hero-num-lbl">SUEÑO</div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- FIFA ROW -->
+<div class="fifa-row">
+<div class="fifa-stat"><div class="fifa-num">85</div><div class="fifa-lbl">OVR</div></div>
+<div class="fifa-stat"><div class="fifa-num">9/10</div><div class="fifa-lbl">POS</div></div>
+<div class="fifa-stat"><div class="fifa-num">88</div><div class="fifa-lbl">PAC</div></div>
+<div class="fifa-stat"><div class="fifa-num">92</div><div class="fifa-lbl">PAS</div></div>
+<div class="fifa-stat"><div class="fifa-num">85</div><div class="fifa-lbl">DRI</div></div>
+<div class="fifa-stat"><div class="fifa-num">78</div><div class="fifa-lbl">PHY</div></div>
+</div>
+<!-- TABS -->
+<nav class="tab-nav">
+<button class="tab-btn active" onclick="showTab('fisio',this)">⚡ Fisiología</button>
+<button class="tab-btn" onclick="showTab('calendario',this)">📅 Calendario</button>
+<button class="tab-btn" onclick="showTab('movil',this)">🤸 Movilidad</button>
+<button class="tab-btn" onclick="showTab('plio',this)">💥 Pliometría</button>
+<button class="tab-btn" onclick="showTab('ejercicios',this)">💪 Ejercicios</button>
+<button class="tab-btn" onclick="showTab('tecnica',this)">🎯 Técnica</button>
+<button class="tab-btn" onclick="showTab('nutricion',this)">🔥 Nutrición</button>
+<button class="tab-btn" onclick="showTab('salud',this)">❤️ Salud</button>
+</nav>
+<div class="main">
+
+<!-- ===== FISIOLOGÍA ===== -->
+<section id="fisio" class="section active">
+<div class="sec-header">Fisiología del Atleta Adolescente</div>
+<div class="alert">
+<strong>🧬 Por qué tu entrenamiento es diferente a los 14 años</strong>
+Estás en la ventana PHV (Peak Height Velocity) — el periodo de máximo crecimiento. Tus huesos se elongan, tus hormonas cambian y tu sistema neuromuscular se desarrolla. Con 160 cm y 55 kg estás en ese pico. El objetivo NO es levantar el máximo posible: es aprender a moverte bien, ganar coordinación, velocidad y sentar las bases de toda tu carrera. El músculo vendrá entre los 16–22 años cuando la testosterona lo permita de verdad.
+</div>
+<div class="two-col">
+<div class="card">
+<div class="card-title">✅ Lo que SÍ puedes ganar ahora</div>
+<div class="pill-list">
+<span class="pill pill-green">Fuerza relativa</span>
+<span class="pill pill-green">Coordinación</span>
+<span class="pill pill-green">Velocidad de reacción</span>
+<span class="pill pill-green">Potencia de sprint</span>
+<span class="pill pill-green">Estabilidad de core</span>
+<span class="pill pill-green">Agilidad COD</span>
+<span class="pill pill-green">Base aeróbica</span>
+<span class="pill pill-green">Movilidad articular</span>
+<span class="pill pill-green">Elasticidad muscular</span>
+</div>
+</div>
+<div class="card">
+<div class="card-title">❌ Lo que NO buscamos todavía</div>
+<div class="pill-list">
+<span class="pill pill-red">Hipertrofia muscular</span>
+<span class="pill pill-red">Cargas máximas</span>
+<span class="pill pill-red">Exceso de volumen</span>
+<span class="pill pill-red">Fatiga crónica</span>
+</div>
+<p style="margin-top:10px;font-size:.82rem;">El cuerpo en crecimiento se adapta muy rápido. Menos es más. Técnica perfecta y movilidad primero.</p>
+</div>
+</div>
+<div class="sec-header">Stats Objetivo — Septiembre</div>
+<div class="xp-section">
+<div class="xp-row"><span class="xp-label">SPRINT 10M</span><div class="xp-bar"><div class="xp-fill xp-green" style="width:88%"></div></div><span class="xp-num" style="color:var(--neon-green)">88</span></div>
+<div class="xp-row"><span class="xp-label">EXPLOSIVIDAD</span><div class="xp-bar"><div class="xp-fill xp-pink" style="width:86%"></div></div><span class="xp-num" style="color:var(--neon-pink)">86</span></div>
+<div class="xp-row"><span class="xp-label">AGILIDAD COD</span><div class="xp-bar"><div class="xp-fill xp-blue" style="width:85%"></div></div><span class="xp-num" style="color:var(--neon-blue)">85</span></div>
+<div class="xp-row"><span class="xp-label">MOVILIDAD</span><div class="xp-bar"><div class="xp-fill xp-orange" style="width:84%"></div></div><span class="xp-num" style="color:var(--neon-orange)">84</span></div>
+<div class="xp-row"><span class="xp-label">FUERZA BASE</span><div class="xp-bar"><div class="xp-fill xp-yellow" style="width:79%"></div></div><span class="xp-num" style="color:var(--neon-yellow)">79</span></div>
+<div class="xp-row"><span class="xp-label">RESISTENCIA</span><div class="xp-bar"><div class="xp-fill xp-purple" style="width:86%"></div></div><span class="xp-num" style="color:var(--purple)">86</span></div>
+</div>
+<div class="alert alert-green">
+<strong>🏉 La misión de este verano</strong>
+Que en septiembre seas más difícil de parar en el ruck, arranques más rápido en el break, llegues con mayor movilidad de caderas y tobillos (clave para el bajo en la melé), y que la pliometría haya disparado tu capacidad de reacción. Que tus compañeros noten la diferencia.
+</div>
+</section>
+
+<!-- ===== CALENDARIO ===== -->
+<section id="calendario" class="section">
+<div class="sec-header">Estructura del Plan · Junio – Agosto 2026</div>
+<div class="alert">
+<strong>📅 Visión general</strong>
+Jun 1–15: campo con el equipo. Jun 16–30: arranque gym (4+ días/sem). Jul 1–15: gym intenso. Jul 16–31: vacaciones activas TRX. Ago 1–31: pretemporada gym (4–5 días). Piscina disponible desde el 12 de junio hasta finales de agosto. La movilidad articular se integra en TODOS los calentamientos. La pliometría tiene su sesión específica semanal.
+</div>
+
+<!-- CAMPO -->
+<div class="fase-wrap">
+<div class="fase-header" onclick="toggleFase(this)">
+<div><div class="fase-label">Junio · Semanas 1 y 2</div><div class="fase-meta">2–15 junio · Entrenamiento de campo con el equipo</div></div>
+<div class="fase-right"><span class="fase-badge orange">Campo</span><span class="fase-chevron">▼</span></div>
+</div>
+<div class="fase-body">
+<div class="week-schedule">
+<span class="day-pill dp-campo">Lun–Vie · Campo</span>
+<span class="day-pill dp-rest">Sáb · Descanso</span>
+<span class="day-pill dp-rest">Dom · Descanso</span>
+</div>
+<div class="alert alert-blue" style="margin-top:10px;"><strong>Aún en temporada</strong> Sigue el plan de tu entrenador en campo. Desde el 12 de junio puedes añadir piscina si hay acceso (2–3 sesiones de 45 min, crol y espalda).</div>
+</div>
+</div>
+
+<!-- FASE 1 -->
+<div class="fase-wrap">
+<div class="fase-header" onclick="toggleFase(this)">
+<div><div class="fase-label">Fase 1 · 16–30 Junio · Fundamentos</div><div class="fase-meta">2 semanas · Primera vez en gym · Técnica + movilidad + pliometría básica</div></div>
+<div class="fase-right"><span class="fase-badge orange">Iniciación</span><span class="fase-chevron">▼</span></div>
+</div>
+<div class="fase-body">
+<div class="week-schedule">
+<span class="day-pill dp-gym">Lun · Fuerza A</span>
+<span class="day-pill dp-plio">Mar · Plio + Agilidad</span>
+<span class="day-pill dp-gym">Mié · Fuerza B</span>
+<span class="day-pill dp-cardio">Jue · Cardio + Core</span>
+<span class="day-pill dp-gym">Vie · Fuerza A</span>
+<span class="day-pill dp-pool">Sáb · Piscina (opc)</span>
+<span class="day-pill dp-rest">Dom · Descanso</span>
+</div>
+<div class="alert alert-green" style="margin-top:8px;"><strong>🎮 MISIÓN: Tutorial. Aprender los movimientos.</strong> Cargas muy ligeras. Movilidad articular al inicio de cada sesión (10 min). Estiramientos activos al final (8 min). Primer contacto con la pliometría básica.</div>
+
+<div class="sesion">
+<div class="sesion-title">Inicio SIEMPRE — Movilidad Articular (10 min) <span class="s-badge sb-movil">MOVILIDAD</span></div>
+<div class="calentamiento"><strong>⚡ OBLIGATORIO en todas las sesiones de gym y pliometría:</strong> Esta rutina prepara articulaciones y activa el sistema nervioso. No es opcional.</div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Reps/Tiempo</th><th>Zona</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">Círculos de tobillo</td><td class="ex-serie">10 c/dir c/pie</td><td class="ex-peso">Tobillo</td><td><a href="https://www.youtube.com/watch?v=GmE8NZyUAWk" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Círculos de rodilla (pies juntos)</td><td class="ex-serie">10 c/dirección</td><td class="ex-peso">Rodilla</td><td><a href="https://www.youtube.com/watch?v=wF1TPVR6hCU" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Apertura de cadera (Figura 4)</td><td class="ex-serie">10 c/pierna</td><td class="ex-peso">Cadera</td><td><a href="https://www.youtube.com/watch?v=hCj3Mc_hKk8" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Zancada con rotación de torso</td><td class="ex-serie">6 c/lado</td><td class="ex-peso">Cadera + Torso</td><td><a href="https://www.youtube.com/watch?v=EiRC80FJbEU" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Rotación de hombros (brazos extendidos)</td><td class="ex-serie">10 adelante + 10 atrás</td><td class="ex-peso">Hombro</td><td><a href="https://www.youtube.com/watch?v=o4Y44kv_RLY" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Cat-Cow (columna en cuadrupedia)</td><td class="ex-serie">10 ciclos lentos</td><td class="ex-peso">Columna</td><td><a href="https://www.youtube.com/watch?v=kqnua4rHVVA" target="_blank" class="demo-link">Ver</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="sesion">
+<div class="sesion-title">Sesión A — Fuerza Inferior + Lanzamientos <span class="s-badge sb-gym">FUERZA INF</span></div>
+<div class="calentamiento"><strong>⚡ Calentamiento:</strong> 10 min movilidad (tabla de arriba) + 5' bici suave.</div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Series</th><th>Peso</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">Goblet Squat</td><td class="ex-serie">3×10</td><td class="ex-peso">10–12 kg</td><td><a href="https://www.youtube.com/watch?v=BR4tlEE_A98" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Peso Muerto Rumano (RDL)</td><td class="ex-serie">3×10</td><td class="ex-peso">10–15 kg</td><td><a href="https://www.youtube.com/watch?v=68DCrZYEtus" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Zancada estática con mancuernas</td><td class="ex-serie">3×8 c/pierna</td><td class="ex-peso">5–8 kg c/mano</td><td><a href="https://www.youtube.com/watch?v=hStgOBko_Xs" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Lanzamiento frontal balón medicinal</td><td class="ex-serie">3×10</td><td class="ex-peso">3 kg</td><td><a href="https://www.youtube.com/shorts/PhxzbdElDnM" target="_blank" class="demo-link">Ver</a></td></tr>
+</tbody>
+</table>
+<div class="calentamiento" style="margin-top:10px;"><strong>🧘 Vuelta a la calma (8 min) — Flexibilidad:</strong> Isquiotibial tumbado con banda (30 seg c/pierna) · Flexor de cadera en zancada (30 seg c/lado) · Piriforme sentado (30 seg c/lado) · Pectoral en marco de puerta (30 seg).</div>
+</div>
+
+<div class="sesion">
+<div class="sesion-title">Sesión B — Tren Superior + Lanzamientos <span class="s-badge sb-gym">FUERZA SUP</span></div>
+<div class="calentamiento"><strong>⚡ Calentamiento:</strong> 10 min movilidad + 5' remo ergómetro suave.</div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Series</th><th>Peso</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">Press banca con mancuernas</td><td class="ex-serie">3×10</td><td class="ex-peso">8–10 kg c/mano</td><td><a href="https://www.youtube.com/shorts/XhmFJfVaHjg" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Remo con mancuerna 1 brazo</td><td class="ex-serie">3×10 c/lado</td><td class="ex-peso">8–12 kg</td><td><a href="https://www.youtube.com/watch?v=pYcpY20QaE8" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Jalón al pecho (polea)</td><td class="ex-serie">3×10</td><td class="ex-peso">25–30 kg</td><td><a href="https://www.youtube.com/watch?v=JFPws_ZBxyI" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Lanzamiento lateral balón medicinal</td><td class="ex-serie">3×8 c/lado</td><td class="ex-peso">3 kg</td><td><a href="https://www.youtube.com/watch?v=Sx3KncUzE5k" target="_blank" class="demo-link">Ver</a></td></tr>
+</tbody>
+</table>
+<div class="calentamiento" style="margin-top:10px;"><strong>🧘 Vuelta a la calma (8 min):</strong> Pectoral en pared (30 seg c/lado) · Dorsal en polea (30 seg) · Trapecio lateral (30 seg c/lado) · Rotación torácica tumbado (10 rep c/lado).</div>
+</div>
+
+<div class="sesion">
+<div class="sesion-title">Martes — Pliometría Básica + Agilidad <span class="s-badge sb-plio">PLIOMETRÍA</span></div>
+<div class="calentamiento"><strong>⚡ Calentamiento (12 min):</strong> 10 min movilidad + 5' trote suave + skipping progresivo. El SNC tiene que estar FRESCO para pliometría.</div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Series</th><th>Recuperación</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">Salto vertical (countermovement)</td><td class="ex-serie">4×5 saltos</td><td class="ex-peso">60" entre series</td><td><a href="https://www.youtube.com/watch?v=bbFEYR3i8JU" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Salto horizontal (broad jump)</td><td class="ex-serie">4×4 saltos</td><td class="ex-peso">60" entre series</td><td><a href="https://www.youtube.com/watch?v=f7HYgpS2hR4" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Skipping alto rápido (10m)</td><td class="ex-serie">5×10m</td><td class="ex-peso">45" entre series</td><td><a href="https://www.youtube.com/watch?v=fRoNTPL6RAI" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Dril en "Z" — corte 45°</td><td class="ex-serie">6 reps</td><td class="ex-peso">45" entre reps</td><td><a href="https://www.youtube.com/watch?v=EIy6jCv7ebw" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Pallof Press con gomas</td><td class="ex-serie">3×12 c/lado</td><td class="ex-peso">30" entre series</td><td><a href="https://www.youtube.com/watch?v=sd5hNLEqWSw" target="_blank" class="demo-link">Ver</a></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- FASE 2 -->
+<div class="fase-wrap">
+<div class="fase-header" onclick="toggleFase(this)">
+<div><div class="fase-label">Fase 2 · 1–15 Julio · Progresión</div><div class="fase-meta">2 semanas · Barra · Pliometría intermedia · Movilidad integrada</div></div>
+<div class="fase-right"><span class="fase-badge">Semanas 1–2 Jul</span><span class="fase-chevron">▼</span></div>
+</div>
+<div class="fase-body">
+<div class="week-schedule">
+<span class="day-pill dp-gym">Lun · Fuerza inf</span>
+<span class="day-pill dp-plio">Mar · Plio intermedia</span>
+<span class="day-pill dp-gym">Mié · Fuerza sup</span>
+<span class="day-pill dp-cardio">Jue · Cardio + Core</span>
+<span class="day-pill dp-gym">Vie · Full body</span>
+<span class="day-pill dp-pool">Sáb · Piscina</span>
+<span class="day-pill dp-rest">Dom · Descanso</span>
+</div>
+<div class="alert alert-green" style="margin-top:8px;"><strong>NIVEL 2 DESBLOQUEADO — Barra + Pliometría intermedia</strong> Introducimos barra, hip thrust, nordic curl. La pliometría sube a ejercicios reactivos. Movilidad integrada al inicio de cada sesión y estiramientos al final.</div>
+
+<div class="sesion">
+<div class="sesion-title">Lunes — Fuerza Inferior <span class="s-badge sb-gym">FUERZA INF</span></div>
+<div class="calentamiento"><strong>⚡ Calentamiento:</strong> 10 min movilidad articular (tabla base) + 5' bici + 10 sentadillas sin peso.</div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Series</th><th>Peso</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">Sentadilla con barra</td><td class="ex-serie">4×8</td><td class="ex-peso">25–30 kg</td><td><a href="https://www.youtube.com/watch?v=i7J5h7BJ07g" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">RDL (Peso Muerto Rumano)</td><td class="ex-serie">4×8</td><td class="ex-peso">30–35 kg</td><td><a href="https://www.youtube.com/watch?v=68DCrZYEtus" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Hip Thrust con barra</td><td class="ex-serie">4×10</td><td class="ex-peso">20–25 kg</td><td><a href="https://www.youtube.com/shorts/7B4pSZhzkYY" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Nordic Curl</td><td class="ex-serie">3×5</td><td class="ex-peso">Peso corporal</td><td><a href="https://www.youtube.com/watch?v=dBF0m_7tB0E" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Lanzamiento frontal balón medicinal</td><td class="ex-serie">4×8</td><td class="ex-peso">3 kg</td><td><a href="https://www.youtube.com/shorts/PhxzbdElDnM" target="_blank" class="demo-link">Ver</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="sesion">
+<div class="sesion-title">Martes — Pliometría Intermedia <span class="s-badge sb-plio">PLIOMETRÍA</span></div>
+<div class="calentamiento"><strong>⚡ Calentamiento (15 min):</strong> 10 min movilidad completa + 5' trote + skipping + talones al glúteo. SNC fresco — primero los saltos, al final el core.</div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Series</th><th>Recuperación</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">Box Jump — Salto al cajón</td><td class="ex-serie">5×5 saltos</td><td class="ex-peso">90" entre series</td><td><a href="https://www.youtube.com/watch?v=bbFEYR3i8JU" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Salto lateral a cajón (lateral box jump)</td><td class="ex-serie">4×4 c/lado</td><td class="ex-peso">90" entre series</td><td><a href="https://www.youtube.com/watch?v=bFNhX0eKiis" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Saltos en profundidad (depth jump)</td><td class="ex-serie">4×5</td><td class="ex-peso">90" entre series</td><td><a href="https://www.youtube.com/watch?v=5r1wW6tFWt4" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Sprint 20m con salida baja</td><td class="ex-serie">5×20m</td><td class="ex-peso">90" entre sprints</td><td><a href="https://www.youtube.com/watch?v=Nb6-4VlgHcM" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Flexiones con palmada</td><td class="ex-serie">4×6</td><td class="ex-peso">60" entre series</td><td><a href="https://www.youtube.com/watch?v=icdEDFsd0b0" target="_blank" class="demo-link">Ver</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="sesion">
+<div class="sesion-title">Miércoles — Fuerza Superior <span class="s-badge sb-gym">FUERZA SUP</span></div>
+<div class="calentamiento"><strong>⚡ Calentamiento:</strong> 10 min movilidad + 5' remo + movilidad hombros.</div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Series</th><th>Peso</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">Press inclinado mancuernas</td><td class="ex-serie">4×8</td><td class="ex-peso">12–14 kg c/u</td><td><a href="https://www.youtube.com/shorts/XhmFJfVaHjg" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Remo con barra</td><td class="ex-serie">4×8</td><td class="ex-peso">25–30 kg</td><td><a href="https://www.youtube.com/watch?v=qGxSGldH1l8" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Press militar de pie</td><td class="ex-serie">4×8</td><td class="ex-peso">20–25 kg</td><td><a href="https://www.youtube.com/shorts/TtSxS9xKlO0" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Lanzamiento lateral balón medicinal</td><td class="ex-serie">3×10 c/lado</td><td class="ex-peso">3 kg</td><td><a href="https://www.youtube.com/watch?v=Sx3KncUzE5k" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Isométricos de cuello (4 dir.)</td><td class="ex-serie">3×10 seg c/dir</td><td class="ex-peso">—</td><td><a href="https://www.youtube.com/watch?v=nKFW-NxVNBI" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Paseo del Granjero</td><td class="ex-serie">3×30m</td><td class="ex-peso">Máx posible</td><td><a href="https://www.youtube.com/watch?v=fG6rLchLpuU" target="_blank" class="demo-link">Ver</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="sesion">
+<div class="sesion-title">Viernes — Full Body <span class="s-badge sb-gym">FULL BODY</span></div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Series</th><th>Peso</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">Sentadilla con barra</td><td class="ex-serie">3×8</td><td class="ex-peso">25–30 kg</td><td><a href="https://www.youtube.com/watch?v=i7J5h7BJ07g" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Press banca con barra</td><td class="ex-serie">3×8</td><td class="ex-peso">30–40 kg</td><td><a href="https://www.youtube.com/watch?v=uRyOpJkStSI" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">RDL</td><td class="ex-serie">3×8</td><td class="ex-peso">35–45 kg</td><td><a href="https://www.youtube.com/watch?v=68DCrZYEtus" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Remo con barra</td><td class="ex-serie">3×8</td><td class="ex-peso">25–30 kg</td><td><a href="https://www.youtube.com/watch?v=qGxSGldH1l8" target="_blank" class="demo-link">Ver</a></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- FASE 3 VACACIONES -->
+<div class="fase-wrap">
+<div class="fase-header" onclick="toggleFase(this)">
+<div><div class="fase-label">Fase 3 · 16–31 Julio · Vacaciones</div><div class="fase-meta">2 semanas · TRX + pliometría en playa + movilidad diaria</div></div>
+<div class="fase-right"><span class="fase-badge purple">Vacaciones</span><span class="fase-chevron">▼</span></div>
+</div>
+<div class="fase-body">
+<div class="week-schedule">
+<span class="day-pill dp-trx">Lun · TRX + Fuerza</span>
+<span class="day-pill dp-plio">Mar · Plio en playa</span>
+<span class="day-pill dp-trx">Mié · TRX + Core</span>
+<span class="day-pill dp-pool">Jue · Piscina</span>
+<span class="day-pill dp-plio">Vie · Sprint + Plio</span>
+<span class="day-pill dp-pool">Sáb · Piscina</span>
+<span class="day-pill dp-rest">Dom · Descanso activo</span>
+</div>
+<div class="alert" style="margin-top:8px;"><strong>🏖️ La playa/calle es tu gimnasio</strong> Los sprints en arena multiplican por 1.5 el trabajo de pantorrillas y glúteos. La pliometría en arena es más segura para los impactos. El TRX se cuelga en cualquier árbol o poste. Movilidad articular cada mañana antes del desayuno (5 min).</div>
+
+<div class="sesion">
+<div class="sesion-title">Rutina diaria de movilidad en vacaciones (5 min, al despertar) <span class="s-badge sb-movil">MOVILIDAD</span></div>
+<ul class="bullet-list">
+<li>Círculos de tobillo: 8 c/dirección c/pie</li>
+<li>Zancada con rotación de torso: 5 c/lado</li>
+<li>Hip 90/90 (rotación interna y externa de cadera en suelo): 8 c/lado</li>
+<li>Rotación torácica en cuadrupedia: 8 c/lado</li>
+<li>World's greatest stretch: 4 c/lado — <a href="https://www.youtube.com/watch?v=DcGe0TBK8rg" target="_blank">Ver demo</a></li>
+</ul>
+</div>
+
+<div class="sesion">
+<div class="sesion-title">Pliometría en Playa/Calle · Mar y Vie <span class="s-badge sb-plio">PLIOMETRÍA</span></div>
+<div class="calentamiento"><strong>⚡ Calentamiento (12 min):</strong> 5' trote suave + movilidad completa + skipping + talones al glúteo.</div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Series</th><th>Recuperación</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">Saltos horizontales continuos (broad jumps encadenados)</td><td class="ex-serie">4×4 saltos</td><td class="ex-peso">90" entre series</td><td><a href="https://www.youtube.com/watch?v=f7HYgpS2hR4" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Saltos laterales a una pierna (single leg hops)</td><td class="ex-serie">3×6 c/pierna</td><td class="ex-peso">60" entre series</td><td><a href="https://www.youtube.com/watch?v=JlMD1DijBnM" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Sentadilla con salto explosivo</td><td class="ex-serie">4×6</td><td class="ex-peso">60" entre series</td><td><a href="https://www.youtube.com/watch?v=A-cFYWvaHr0" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Sprint 30m en arena (o calle)</td><td class="ex-serie">6×30m</td><td class="ex-peso">90" entre sprints</td><td><a href="https://www.youtube.com/watch?v=Nb6-4VlgHcM" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Dril "Z" — corte a 45°</td><td class="ex-serie">6 reps</td><td class="ex-peso">45" entre reps</td><td><a href="https://www.youtube.com/watch?v=EIy6jCv7ebw" target="_blank" class="demo-link">Ver</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="sesion">
+<div class="sesion-title">TRX · Lun y Mié <span class="s-badge sb-trx">TRX</span></div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Series</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">TRX Remo invertido</td><td class="ex-serie">3×10</td><td><a href="https://www.youtube.com/shorts/uWrPwGUHPGE" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">TRX Sentadilla a una pierna</td><td class="ex-serie">3×8 c/pierna</td><td><a href="https://www.youtube.com/watch?v=S7Z3pj5s5xQ" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">TRX Press de pecho</td><td class="ex-serie">3×12</td><td><a href="https://www.youtube.com/watch?v=WV7bQigK1xE" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">TRX Plancha con pies en cinta</td><td class="ex-serie">3×30 seg</td><td><a href="https://www.youtube.com/watch?v=JAh3OPL3g-c" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">TRX Curl de isquio (leg curl)</td><td class="ex-serie">3×8</td><td><a href="https://www.youtube.com/watch?v=X2Kpjj_6jXk" target="_blank" class="demo-link">Ver</a></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- FASE 4 AGOSTO -->
+<div class="fase-wrap">
+<div class="fase-header" onclick="toggleFase(this)">
+<div><div class="fase-label">Fase 4 · Agosto · Pretemporada</div><div class="fase-meta">1–31 agosto · 4–5 días/sem · Fuerza máxima + pliometría avanzada + descarga final</div></div>
+<div class="fase-right"><span class="fase-badge blue">Pretemporada</span><span class="fase-chevron">▼</span></div>
+</div>
+<div class="fase-body">
+<div class="week-schedule">
+<span class="day-pill dp-gym">Lun · Fuerza inf</span>
+<span class="day-pill dp-plio">Mar · Plio avanzada</span>
+<span class="day-pill dp-gym">Mié · Fuerza sup</span>
+<span class="day-pill dp-rest">Jue · Movilidad activa</span>
+<span class="day-pill dp-gym">Vie · Full body</span>
+<span class="day-pill dp-pool">Sáb · Piscina</span>
+<span class="day-pill dp-rest">Dom · Descanso</span>
+</div>
+<div class="alert alert-green" style="margin-top:8px;"><strong>🔥 MODO PRETEMPORADA</strong> Cargas altas, menos reps. Pliometría avanzada con reactividad máxima. Jueves dedicado a movilidad activa y recuperación. Semanas 3–4: descarga al 50% de volumen pero misma intensidad.</div>
+
+<div class="sesion">
+<div class="sesion-title">Lunes — Fuerza Inferior <span class="s-badge sb-gym">FUERZA INF</span></div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Series</th><th>Peso (S1-2 / S3-4)</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">Sentadilla trasera</td><td class="ex-serie">4×6</td><td class="ex-peso">35–45 / 50–60 kg</td><td><a href="https://www.youtube.com/watch?v=i7J5h7BJ07g" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">RDL</td><td class="ex-serie">4×6</td><td class="ex-peso">40–50 / 55–65 kg</td><td><a href="https://www.youtube.com/watch?v=68DCrZYEtus" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Hip Thrust con barra</td><td class="ex-serie">4×8</td><td class="ex-peso">40–60 kg</td><td><a href="https://www.youtube.com/shorts/7B4pSZhzkYY" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Nordic Curl</td><td class="ex-serie">3×5–8</td><td class="ex-peso">Peso corporal</td><td><a href="https://www.youtube.com/watch?v=dBF0m_7tB0E" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Lanzamiento frontal balón medicinal</td><td class="ex-serie">4×8</td><td class="ex-peso">3–4 kg</td><td><a href="https://www.youtube.com/shorts/PhxzbdElDnM" target="_blank" class="demo-link">Ver</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="sesion">
+<div class="sesion-title">Martes — Pliometría Avanzada + Sprints <span class="s-badge sb-plio">PLIOMETRÍA</span></div>
+<div class="calentamiento"><strong>⚡ Calentamiento (15 min):</strong> 10 min movilidad completa + 5' trote + skipping + talones al glúteo + cambios de dirección suaves.</div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Series</th><th>Recuperación</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">Drop Jump reactivo (caída y rebote)</td><td class="ex-serie">5×5</td><td class="ex-peso">90" entre series</td><td><a href="https://www.youtube.com/watch?v=5r1wW6tFWt4" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Box Jump + aterrizaje a una pierna</td><td class="ex-serie">4×4 c/pierna</td><td class="ex-peso">90" entre series</td><td><a href="https://www.youtube.com/watch?v=bbFEYR3i8JU" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Flexiones pliométricas con palmada</td><td class="ex-serie">4×8</td><td class="ex-peso">60" entre series</td><td><a href="https://www.youtube.com/watch?v=icdEDFsd0b0" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Sprint aceleración 10m (salida baja)</td><td class="ex-serie">8×10m</td><td class="ex-peso">90" entre sprints</td><td><a href="https://www.youtube.com/watch?v=Nb6-4VlgHcM" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Agility ladder — 5 patrones</td><td class="ex-serie">3×5 patrones</td><td class="ex-peso">60" entre series</td><td><a href="https://www.youtube.com/watch?v=JeqD3sNNJPc" target="_blank" class="demo-link">Ver</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="sesion">
+<div class="sesion-title">Jueves — Movilidad Activa y Recuperación <span class="s-badge sb-movil">MOVILIDAD</span></div>
+<div class="calentamiento"><strong>Sesión suave de 45 min — activa la recuperación sin acumular fatiga</strong></div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Reps/Tiempo</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">World's Greatest Stretch</td><td class="ex-serie">6 c/lado + 3 min</td><td><a href="https://www.youtube.com/watch?v=DcGe0TBK8rg" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Hip 90/90 (rot. interna + externa cadera)</td><td class="ex-serie">8 c/lado + 3 min</td><td><a href="https://www.youtube.com/watch?v=xHQ5P0ixLxQ" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Pigeon Pose (apertura cadera profunda)</td><td class="ex-serie">60 seg c/lado</td><td><a href="https://www.youtube.com/watch?v=24ovGDIc8Tg" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Thoracic spine rotation (rot. torácica)</td><td class="ex-serie">10 c/lado</td><td><a href="https://www.youtube.com/watch?v=_jy3j3pv0w8" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Isquiotibiales en banda (tumbado)</td><td class="ex-serie">45 seg c/pierna</td><td><a href="https://www.youtube.com/watch?v=0MIiQGlwTaY" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Foam roller (muslos, IT band, espalda)</td><td class="ex-serie">60 seg c/zona</td><td><a href="https://www.youtube.com/watch?v=OY0apsMHpSs" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">10' bici a ritmo muy suave</td><td class="ex-serie">10 min</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="sesion">
+<div class="sesion-title">Miércoles — Fuerza Superior <span class="s-badge sb-gym">FUERZA SUP</span></div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Series</th><th>Peso</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">Press banca con barra</td><td class="ex-serie">4×6</td><td class="ex-peso">40–55 kg</td><td><a href="https://www.youtube.com/watch?v=uRyOpJkStSI" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Remo con barra</td><td class="ex-serie">4×6</td><td class="ex-peso">40–50 kg</td><td><a href="https://www.youtube.com/watch?v=qGxSGldH1l8" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Press militar de pie</td><td class="ex-serie">4×8</td><td class="ex-peso">25–30 kg</td><td><a href="https://www.youtube.com/shorts/TtSxS9xKlO0" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Lanzamiento lateral balón medicinal</td><td class="ex-serie">4×8 c/lado</td><td class="ex-peso">3–4 kg</td><td><a href="https://www.youtube.com/watch?v=Sx3KncUzE5k" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Isométricos de cuello</td><td class="ex-serie">3×10 seg c/dir</td><td class="ex-peso">—</td><td><a href="https://www.youtube.com/watch?v=nKFW-NxVNBI" target="_blank" class="demo-link">Ver</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="sesion">
+<div class="sesion-title">Viernes — Full Body Intenso <span class="s-badge sb-gym">FULL BODY</span></div>
+<table class="ex-table">
+<thead><tr><th>Ejercicio</th><th>Series</th><th>Peso</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">Sentadilla trasera</td><td class="ex-serie">3×5</td><td class="ex-peso">45–60 kg</td><td><a href="https://www.youtube.com/watch?v=i7J5h7BJ07g" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Press banca con barra</td><td class="ex-serie">3×5</td><td class="ex-peso">45–60 kg</td><td><a href="https://www.youtube.com/watch?v=uRyOpJkStSI" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">RDL</td><td class="ex-serie">3×5</td><td class="ex-peso">50–65 kg</td><td><a href="https://www.youtube.com/watch?v=68DCrZYEtus" target="_blank" class="demo-link">Ver</a></td></tr>
+<tr><td class="ex-name-cell">Remo con barra</td><td class="ex-serie">3×5</td><td class="ex-peso">45–55 kg</td><td><a href="https://www.youtube.com/watch?v=qGxSGldH1l8" target="_blank" class="demo-link">Ver</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="alert" style="margin-top:12px;"><strong>📉 Semanas 3–4 de agosto — Descarga pre-septiembre</strong> Reduce el volumen al 50–60% pero mantén los mismos pesos. El cuerpo supercompensa y llegas más fuerte. 3 sesiones de gym máximo, descarga la pliometría a solo la básica.</div>
+</div>
+</div>
+</section>
+
+<!-- ===== MOVILIDAD ===== -->
+<section id="movil" class="section">
+<div class="sec-header">Movilidad Articular y Flexibilidad</div>
+<div class="alert alert-purple">
+<strong>🤸 Por qué la movilidad es una ventaja competitiva</strong>
+El 9/10 necesita cadera móvil para el bajo en el ruck, tobillos flexibles para el arranque explosivo, y columna torácica rotatoria para el pase potente. Un jugador con buena movilidad es más eficiente energéticamente, se lesiona menos y se mueve mejor bajo fatiga. No es "yoga de tíos mayores" — es una habilidad atlética.
+</div>
+
+<div class="two-col">
+<div class="card">
+<div class="card-title">Cuándo hacer cada tipo</div>
+<p><strong>Movilidad articular dinámica</strong> → SIEMPRE al inicio de cada sesión (10 min). Activa, no pasiva.</p>
+<p><strong>Estiramientos activos de flexibilidad</strong> → Al final de cada sesión (8–10 min). Solo cuando el músculo está caliente.</p>
+<p><strong>Sesión de movilidad profunda</strong> → Jueves en agosto, o cualquier día de descanso activo. 40–45 min completos.</p>
+</div>
+<div class="card">
+<div class="card-title">Zonas prioritarias para el 9/10</div>
+<p>🔴 <strong>Cadera:</strong> el arrranque, el bajo en ruck, la zancada de carrera</p>
+<p>🟠 <strong>Tobillo:</strong> la explosividad en el despegue, la sentadilla profunda</p>
+<p>🟡 <strong>Columna torácica:</strong> la rotación en el pase, el lateral al correr</p>
+<p>🟢 <strong>Isquiotibiales:</strong> protección de rodilla, sprint largo</p>
+<p>🔵 <strong>Hombros:</strong> pase potente, tackle</p>
+</div>
+</div>
+
+<div class="sec-header">Rutina de Movilidad Dinámica (inicio sesión, 10 min)</div>
+<div class="movil-grid">
+
+<div class="movil-card">
+<div class="movil-top">⭕</div>
+<div class="movil-body">
+<div class="movil-name">Círculos de Tobillo</div>
+<div class="movil-text">Mejora el rango de movimiento del tobillo, clave para la sentadilla profunda y el arranque del sprint.</div>
+<div class="movil-how">De pie con un pie elevado, traza círculos grandes con el tobillo. 10 hacia un lado, 10 al otro. Cada pie. Sin prisa.</div>
+<a href="https://www.youtube.com/watch?v=GmE8NZyUAWk" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="movil-card">
+<div class="movil-top">🦵</div>
+<div class="movil-body">
+<div class="movil-name">Apertura de Cadera — Figura 4</div>
+<div class="movil-text">Movilidad de la articulación coxofemoral. Directamente relacionada con el bajo en el ruck y la zancada.</div>
+<div class="movil-how">Tumbado boca arriba, cruza un tobillo sobre la rodilla contraria. Empuja suavemente la rodilla flexionada hacia fuera. Sientes el estiramiento en el glúteo/lateral de la cadera. 10 reps c/lado.</div>
+<a href="https://www.youtube.com/watch?v=hCj3Mc_hKk8" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="movil-card">
+<div class="movil-top">🔄</div>
+<div class="movil-body">
+<div class="movil-name">Zancada con Rotación de Torso</div>
+<div class="movil-text">Activa simultáneamente flexor de cadera, glúteo, columna torácica y hombros. El ejercicio de movilidad más completo para un rugbista.</div>
+<div class="movil-how">Zancada hacia adelante. El pie adelantado queda junto a la mano del mismo lado. Rota el torso y eleva el brazo del lado de adelante hacia el techo. Mira el dedo. Vuelve. 6 c/lado. Muévete despacio y con control.</div>
+<a href="https://www.youtube.com/watch?v=EiRC80FJbEU" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="movil-card">
+<div class="movil-top">🌍</div>
+<div class="movil-body">
+<div class="movil-name">World's Greatest Stretch</div>
+<div class="movil-text">El ejercicio de movilidad dinámica más completo que existe. Trabaja cadera, isquiotibiales, columna torácica y hombros en un solo movimiento.</div>
+<div class="movil-how">Posición de zancada baja. Mano interna en el suelo al lado del pie. Rota el codo hacia el suelo (codo a tobillo), luego rota hacia arriba (mano al techo). 4 repeticiones de cada lado. Sincroniza con la respiración.</div>
+<a href="https://www.youtube.com/watch?v=DcGe0TBK8rg" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="movil-card">
+<div class="movil-top">🐈</div>
+<div class="movil-body">
+<div class="movil-name">Cat-Cow — Columna en Cuadrupedia</div>
+<div class="movil-text">Moviliza toda la columna de la base del cuello al sacro. Activa los extensores de espalda y el core profundo antes de los ejercicios de fuerza.</div>
+<div class="movil-how">En cuadrupedia (manos y rodillas). Inhala → arquea la espalda hacia arriba (Cat: espalda redonda). Exhala → deja caer el abdomen y levanta la cabeza (Cow). 10 ciclos lentos y respirados. Siente cada vértebra.</div>
+<a href="https://www.youtube.com/watch?v=kqnua4rHVVA" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="movil-card">
+<div class="movil-top">🔀</div>
+<div class="movil-body">
+<div class="movil-name">Rotación Torácica en Cuadrupedia</div>
+<div class="movil-text">Mejora la rotación de la columna torácica — imprescindible para el pase potente y el movimiento lateral del 9/10.</div>
+<div class="movil-how">En cuadrupedia. Mano detrás de la cabeza. Rota llevando el codo hacia el suelo, luego hacia el techo (sigue el codo con los ojos). La cadera no se mueve — solo rota el torso. 8 reps c/lado.</div>
+<a href="https://www.youtube.com/watch?v=_jy3j3pv0w8" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="movil-card">
+<div class="movil-top">↔️</div>
+<div class="movil-body">
+<div class="movil-name">Hip 90/90 — Rotación de Cadera</div>
+<div class="movil-text">Trabaja la rotación interna y externa de la cadera, las dos más restringidas en atletas jóvenes. Clave para prevenir lesiones de rodilla.</div>
+<div class="movil-how">Sentado en el suelo con ambas piernas en ángulo de 90°. Bascula las rodillas hacia un lado (rotación interna de una, externa de la otra). Mantén 2 seg, vuelve. 8 repeticiones cada lado. Si no llegas al suelo, usa las manos de apoyo.</div>
+<a href="https://www.youtube.com/watch?v=xHQ5P0ixLxQ" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="movil-card">
+<div class="movil-top">🌀</div>
+<div class="movil-body">
+<div class="movil-name">Rotación de Hombros — Banda</div>
+<div class="movil-text">Prepara el manguito rotador y la cápsula articular del hombro antes de cualquier ejercicio de press o tracción. Evita las lesiones de hombro más comunes.</div>
+<div class="movil-how">Con una banda elástica o simplemente los brazos extendidos: rotaciones lentas hacia adelante y atrás describiendo los círculos más grandes posibles. 10 adelante + 10 atrás. Después: rotación externa con codo en 90° y banda.</div>
+<a href="https://www.youtube.com/watch?v=o4Y44kv_RLY" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+</div>
+
+<div class="sec-header">Estiramientos de Flexibilidad (final sesión, 8–10 min)</div>
+<div class="alert alert-blue"><strong>ℹ️ Regla de oro:</strong> Los estiramientos estáticos van DESPUÉS del ejercicio, nunca antes. El músculo caliente es elástico. El músculo frío se desgarra. 20–45 segundos por posición. Sin dolor, solo tensión.</div>
+
+<div class="movil-grid">
+
+<div class="movil-card">
+<div class="movil-top">🦵</div>
+<div class="movil-body">
+<div class="movil-name">Isquiotibiales — Tumbado con Banda</div>
+<div class="movil-text">El isquiotibial es el músculo que más se lesiona en el rugby. Mantenerlo flexible reduce el riesgo de desgarro y mejora la longitud de zancada en el sprint.</div>
+<div class="movil-how">Tumbado boca arriba. Pasa una banda por el pie de la pierna a estirar. Eleva la pierna recta hasta sentir tensión (no dolor). Aguanta 40 seg. Sientes el estiramiento en toda la parte posterior del muslo. Repite el otro lado.</div>
+<a href="https://www.youtube.com/watch?v=0MIiQGlwTaY" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="movil-card">
+<div class="movil-top">🏃</div>
+<div class="movil-body">
+<div class="movil-name">Flexor de Cadera — Zancada Baja</div>
+<div class="movil-text">El psoas (flexor de cadera) se acorta con el trabajo de fuerza. Mantenerlo largo mejora la extensión de cadera en el sprint y la posición baja en el ruck.</div>
+<div class="movil-how">Zancada baja: rodilla trasera apoyada en el suelo. Empuja la cadera hacia adelante y abajo hasta sentir tensión en la parte delantera del muslo trasero/ingle. Mantén la espalda recta (no te inclines hacia adelante). 40 seg c/lado.</div>
+<a href="https://www.youtube.com/watch?v=rkKx2-VWKWA" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="movil-card">
+<div class="movil-top">🍑</div>
+<div class="movil-body">
+<div class="movil-name">Piriforme — Pigeon Pose</div>
+<div class="movil-text">El músculo piriforme (en el glúteo profundo) es clave para la estabilidad de la cadera en el cambio de dirección. Muy tenso en rugbistas.</div>
+<div class="movil-how">En suelo: lleva una pierna doblada hacia adelante (rodilla a 90° en el suelo) y estira la otra hacia atrás. Deja caer el peso del cuerpo hacia la pierna doblada. Sientes la tensión profunda en el glúteo del lado de la pierna doblada. 45–60 seg c/lado.</div>
+<a href="https://www.youtube.com/watch?v=24ovGDIc8Tg" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="movil-card">
+<div class="movil-top">💪</div>
+<div class="movil-body">
+<div class="movil-name">Pectoral — Marco de Puerta</div>
+<div class="movil-text">El press de banca y los exercises de empuje acortan el pectoral. El estiramiento mantiene la postura y protege el hombro.</div>
+<div class="movil-how">Apoya el antebrazo en el marco de la puerta (codo a 90°). Gira el cuerpo ligeramente hacia fuera hasta sentir tensión en el pecho. El hombro no debe subir. 30–40 seg c/lado. Puedes variar el ángulo del brazo para estirar diferentes fibras.</div>
+<a href="https://www.youtube.com/watch?v=MkHp9_VqFdQ" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="movil-card">
+<div class="movil-top">🐍</div>
+<div class="movil-body">
+<div class="movil-name">Cuádriceps — De Pie</div>
+<div class="movil-text">El cuádriceps trabaja en todas las sentadillas, zancadas y sprints. Estirarlo después mantiene la flexibilidad de rodilla y el equilibrio muscular.</div>
+<div class="movil-how">De pie, sujeta el tobillo con la mano del mismo lado. Rodillas juntas. Empuja ligeramente la cadera hacia adelante (no solo tiras del pie — activa también el glúteo). Puedes apoyarte en la pared con la otra mano. 30–40 seg c/lado.</div>
+<a href="https://www.youtube.com/watch?v=qQCxU9ijxhg" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="movil-card">
+<div class="movil-top">🌊</div>
+<div class="movil-body">
+<div class="movil-name">Dorsal — Estiramiento en Polea</div>
+<div class="movil-text">El dorsal se acorta con los ejercicios de tracción. Mantenerlo flexible mejora la postura y el rango del pase largo.</div>
+<div class="movil-how">Sujeta una polea fija o una barra de pull-up. Inclínate hacia atrás hasta sentir el estiramiento en toda la espalda lateral (desde el hombro hasta la cadera). Deja caer el peso del cuerpo. 30 seg. También puedes hacerlo en una puerta.</div>
+<a href="https://www.youtube.com/watch?v=3rUFuDFxdAY" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+</div>
+
+<div class="alert alert-green">
+<strong>📱 Tip: Grábate</strong>
+Una vez a la semana, grábate de lado en el Hip 90/90 y la sentadilla con brazo levantado (overhead squat). La movilidad que no se mide no mejora. Compara mes a mes — verás la diferencia.
+</div>
+</section>
+
+<!-- ===== PLIOMETRÍA ===== -->
+<section id="plio" class="section">
+<div class="sec-header">Pliometría — Velocidad y Explosividad</div>
+<div class="alert alert-purple">
+<strong>💥 Por qué la pliometría es el entrenamiento más específico para el 9/10</strong>
+El 9 y el 10 hacen 40–80 acciones explosivas por partido: arranques, frenadas, saltos, cambios de dirección. La pliometría entrena exactamente esa capacidad — el ciclo de estiramiento-acortamiento del músculo. No levantarás más en la sentadilla, pero sí arrancarás más rápido en el break.
+</div>
+
+<div class="two-col">
+<div class="card">
+<div class="card-title">Principios de la pliometría</div>
+<p><strong>1. SNC fresco obligatorio:</strong> Los saltos SIEMPRE al inicio de la sesión, después del calentamiento. Nunca cuando estás cansado de fuerza.</p>
+<p><strong>2. Calidad sobre cantidad:</strong> 5 saltos perfectos valen más que 20 mal hechos. Si la calidad baja, para.</p>
+<p><strong>3. Recuperación completa:</strong> 60–90 seg entre series. La pliometría es trabajo neurológico, no cardio.</p>
+<p><strong>4. Progresión:</strong> Básica → Intermedia → Avanzada. No saltes fases.</p>
+</div>
+<div class="card">
+<div class="card-title">Aterrizaje correcto — La técnica más importante</div>
+<p>En TODOS los saltos, el aterrizaje debe ser:</p>
+<p>✅ <strong>Silencioso:</strong> si el aterrizaje hace mucho ruido, el impacto va a las articulaciones.</p>
+<p>✅ <strong>Rodillas flexionadas:</strong> absorben el impacto. Nunca pies/piernas rígidas.</p>
+<p>✅ <strong>Equilibrado:</strong> todo el pie en contacto con el suelo, no solo los dedos.</p>
+<p>✅ <strong>Core activado:</strong> el tronco no debe colapsar en el aterrizaje.</p>
+</div>
+</div>
+
+<div class="sec-header">Nivel 1 — Pliometría Básica (Junio · Fase 1)</div>
+<div class="alert alert-blue"><strong>Para quién:</strong> Primera vez haciendo pliometría. Aprende los patrones de despegue y aterrizaje antes de añadir altura o velocidad.</div>
+<div class="plio-grid">
+
+<div class="plio-card">
+<div class="plio-top">⬆️</div>
+<div class="plio-body">
+<div class="plio-name">Salto Vertical (CMJ)</div>
+<div class="plio-level">NIVEL 1 — BÁSICO</div>
+<div class="plio-desc">El test y ejercicio más básico de potencia de pierna. Trabaja la coordinación entre la flexión previa (countermovement) y el despegue explosivo.</div>
+<div class="plio-how">De pie, pies a anchura de hombros. Flexión rápida de rodillas llevando brazos atrás. Explosión hacia arriba con brazos al techo. Aterriza suave con rodillas flexionadas. Recupera posición. No hagas los saltos encadenados — cada salto es independiente con 3 seg de pausa.</div>
+<div class="plio-nota">⚠️ Si sientes un clic en la rodilla al aterrizar, el aterrizaje es demasiado rígido. Dobla más.</div>
+<a href="https://www.youtube.com/watch?v=bbFEYR3i8JU" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="plio-card">
+<div class="plio-top">➡️</div>
+<div class="plio-body">
+<div class="plio-name">Broad Jump — Salto Horizontal</div>
+<div class="plio-level">NIVEL 1 — BÁSICO</div>
+<div class="plio-desc">Potencia de proyección horizontal — directamente relacionado con los primeros metros del sprint. El test de campo más predictivo del rendimiento en velocidad.</div>
+<div class="plio-how">De pie, pies juntos. Flexión de rodillas + brazos atrás. Proyéctate hacia adelante con los brazos. El objetivo es aterrizar lo más lejos posible con equilibrio. Mide la distancia para registrar tu progresión. Aterriza sobre ambos pies con rodillas flexionadas.</div>
+<div class="plio-nota">⚠️ Si cae desequilibrado (te tienes que apoyar con las manos) la potencia real no llega al salto todavía. Reduce la intensidad.</div>
+<a href="https://www.youtube.com/watch?v=f7HYgpS2hR4" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="plio-card">
+<div class="plio-top">🏃</div>
+<div class="plio-body">
+<div class="plio-name">Skipping Alto Rápido</div>
+<div class="plio-level">NIVEL 1 — BÁSICO</div>
+<div class="plio-desc">Trabaja la frecuencia de zancada y la activación del flexor de cadera. Cuanto más alto el skipping y más rápida la frecuencia, más se activa el sistema nervioso para el sprint.</div>
+<div class="plio-how">Corre en el sitio o en 10m levantando las rodillas hasta la altura de la cadera (o más). El pie apoya bajo el cuerpo, no delante. Los brazos marcan el ritmo (codo a 90°). Empieza a ritmo medio y progresa a máxima velocidad.</div>
+<div class="plio-nota">Nota la diferencia de sensación entre skipping lento y skipping de máxima velocidad en los cuádriceps y caderas.</div>
+<a href="https://www.youtube.com/watch?v=fRoNTPL6RAI" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+</div>
+
+<div class="sec-header">Nivel 2 — Pliometría Intermedia (Julio · Fase 2)</div>
+<div class="alert alert-blue"><strong>Para quién:</strong> Ya dominas el Nivel 1 y el aterrizaje es silencioso y equilibrado. Añadimos altura, velocidad reactiva y unilateralidad.</div>
+<div class="plio-grid">
+
+<div class="plio-card">
+<div class="plio-top">📦</div>
+<div class="plio-body">
+<div class="plio-name">Box Jump — Salto al Cajón</div>
+<div class="plio-level">NIVEL 2 — INTERMEDIO</div>
+<div class="plio-desc">El añadir el cajón obliga a proyectarse verticalmente con mayor potencia. El aterrizaje encima del cajón trabaja la absorción de impacto en posición elevada.</div>
+<div class="plio-how">Cajón a 40–50 cm. De pie frente al cajón. CMJ (countermovement jump) y aterriza encima del cajón sobre ambos pies simultáneamente, con rodillas flexionadas a 90°. Baja bajando al suelo (caminando, no saltando hacia atrás). Descansa 90 seg entre saltos.</div>
+<div class="plio-nota">⚠️ Si no llegas a aterrizar equilibrado encima, el cajón es demasiado alto. Bájalo.</div>
+<a href="https://www.youtube.com/watch?v=bbFEYR3i8JU" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="plio-card">
+<div class="plio-top">📤</div>
+<div class="plio-body">
+<div class="plio-name">Depth Jump — Salto en Profundidad</div>
+<div class="plio-level">NIVEL 2 — INTERMEDIO</div>
+<div class="plio-desc">El ejercicio de pliometría más reactivo del nivel intermedio. El tiempo de contacto en el suelo debe ser mínimo — enseña al músculo a reutilizar la energía elástica inmediatamente.</div>
+<div class="plio-how">De pie encima de un cajón bajo (20–30 cm). Baja al suelo (no saltes — deja caer). En cuanto toquen el suelo los pies, reacciona inmediatamente con un salto vertical lo más alto posible. El tiempo en el suelo debe ser mínimo. Sientes como un "rebote" si lo haces bien.</div>
+<div class="plio-nota">⚠️ No hagas esto si el aterrizaje del Box Jump no es todavía controlado. La secuencia importa.</div>
+<a href="https://www.youtube.com/watch?v=5r1wW6tFWt4" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="plio-card">
+<div class="plio-top">↕️</div>
+<div class="plio-body">
+<div class="plio-name">Salto Lateral a Cajón</div>
+<div class="plio-level">NIVEL 2 — INTERMEDIO</div>
+<div class="plio-desc">Potencia de proyección lateral — directamente relacionada con el cambio de dirección y el desvío en el campo. El 9/10 usa este patrón constantemente.</div>
+<div class="plio-how">De pie al lado del cajón. Empuja lateralmente con la pierna exterior y aterriza encima del cajón. Baja por el otro lado. Alterna lados. El pie exterior es el que empuja — no hagas trampa usando los dos. Mantén las rodillas flexionadas en el aterrizaje.</div>
+<div class="plio-nota">Sientes el trabajo en el glúteo externo (glúteo medio) de la pierna de impulso.</div>
+<a href="https://www.youtube.com/watch?v=bFNhX0eKiis" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="plio-card">
+<div class="plio-top">🤜</div>
+<div class="plio-body">
+<div class="plio-name">Flexiones Pliométricas con Palmada</div>
+<div class="plio-level">NIVEL 2 — INTERMEDIO</div>
+<div class="plio-desc">Pliometría del tren superior. Desarrolla la potencia de empuje horizontal — relacionada con la resistencia al tackle y la potencia en el maul.</div>
+<div class="plio-how">Posición de flexión normal. Baja al pecho y empuja explosivamente para que las manos se despeguen del suelo. Da una palmada y vuelve a apoyar. El cuerpo no toca el suelo — solo las manos. Aterriza con codos ligeramente flexionados para absorber.</div>
+<div class="plio-nota">Si no te despegan las manos, empieza con flexiones inclinadas (manos en banco) hasta que la fuerza sea suficiente.</div>
+<a href="https://www.youtube.com/watch?v=icdEDFsd0b0" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+</div>
+
+<div class="sec-header">Nivel 3 — Pliometría Avanzada (Agosto · Fase 4)</div>
+<div class="alert alert-blue"><strong>Para quién:</strong> Dominas Nivel 1 y 2 con aterrizajes perfectos y silenciosos. Agosto, pretemporada.</div>
+<div class="plio-grid">
+
+<div class="plio-card">
+<div class="plio-top">🦘</div>
+<div class="plio-body">
+<div class="plio-name">Broad Jumps Encadenados</div>
+<div class="plio-level">NIVEL 3 — AVANZADO</div>
+<div class="plio-desc">Saltos horizontales continuos sin pausa entre ellos. El aterrizaje de uno es el despegue del siguiente. Máxima potencia de proyección y reactividad horizontal.</div>
+<div class="plio-how">De pie. 4 saltos horizontales encadenados sin pausa. Cada aterrizaje se convierte inmediatamente en el despegue del siguiente. El tiempo en el suelo es mínimo. Mide la distancia total de los 4 saltos para registrar progresión. Descansa 90 seg entre series.</div>
+<div class="plio-nota">⚠️ No hagas esto si los broad jumps individuales no son todavía equilibrados.</div>
+<a href="https://www.youtube.com/watch?v=f7HYgpS2hR4" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="plio-card">
+<div class="plio-top">🦵</div>
+<div class="plio-body">
+<div class="plio-name">Single Leg Hop — Salto a Una Pierna</div>
+<div class="plio-level">NIVEL 3 — AVANZADO</div>
+<div class="plio-desc">La potencia unilateral es la más específica del rugby: cada zancada de sprint, cada cambio de dirección, cada ruck es una acción de una sola pierna. Este ejercicio la entrena directamente.</div>
+<div class="plio-how">Salta hacia adelante apoyándote solo en una pierna. Aterriza en la misma pierna absorbiendo el impacto. 6 saltos consecutivos c/pierna. La pierna libre puede ayudar con la inercia pero no toca el suelo. Mantén el core activado — no dejes que el tronco se ladee.</div>
+<div class="plio-nota">Si no hay control suficiente, empieza con un solo salto (no 6 encadenados) y progresa.</div>
+<a href="https://www.youtube.com/watch?v=JlMD1DijBnM" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="plio-card">
+<div class="plio-top">📦🦵</div>
+<div class="plio-body">
+<div class="plio-name">Box Jump + Aterrizaje a Una Pierna</div>
+<div class="plio-level">NIVEL 3 — AVANZADO</div>
+<div class="plio-desc">Combina la potencia bilateral del box jump con el control unilateral del aterrizaje. Máxima demanda de estabilidad de rodilla y tobillo.</div>
+<div class="plio-how">Salta al cajón (normal). Pero aterriza encima solo con una pierna. Mantén el equilibrio 2 seg. Baja caminando. Alterna la pierna de aterrizaje cada salto. El cajón debe ser más bajo que en el box jump normal porque el aterrizaje unilateral es más exigente.</div>
+<div class="plio-nota">⚠️ Si la rodilla de aterrizaje colapsa hacia dentro (valgo), reduce la altura del cajón.</div>
+<a href="https://www.youtube.com/watch?v=bbFEYR3i8JU" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="plio-card">
+<div class="plio-top">🪜</div>
+<div class="plio-body">
+<div class="plio-name">Agility Ladder — Escalera de Coordinación</div>
+<div class="plio-level">NIVEL 3 — AVANZADO</div>
+<div class="plio-desc">Trabaja la frecuencia de movimiento de pies, la coordinación y la velocidad de reacción. Directamente aplicable al cambio de dirección en el campo. 5 patrones básicos.</div>
+<div class="plio-how"><strong>Patrón 1:</strong> 1 pie por cuadro, avanzando. <strong>Patrón 2:</strong> 2 pies por cuadro. <strong>Patrón 3:</strong> Lateral shuffle. <strong>Patrón 4:</strong> Ickey shuffle. <strong>Patrón 5:</strong> 2 dentro–2 fuera. Empieza lento aprendiendo el patrón, luego a máxima velocidad.</div>
+<div class="plio-nota">Los pies no deben pisar la escalera — eso frena y entrena mal el patrón.</div>
+<a href="https://www.youtube.com/watch?v=JeqD3sNNJPc" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+</div>
+
+<div class="sec-header">Progresión Mensual de Pliometría</div>
+<div class="card">
+<div class="card-title">Cómo progresar mes a mes</div>
+<table class="ex-table">
+<thead><tr><th>Período</th><th>Nivel</th><th>Volumen por sesión</th><th>Foco</th></tr></thead>
+<tbody>
+<tr><td class="ex-name-cell">Junio (sem 3–4)</td><td class="ex-serie">Nivel 1</td><td class="ex-peso">60–80 contactos totales</td><td style="color:var(--text-dim);font-size:.82rem;">Técnica de aterrizaje, patrón de despegue</td></tr>
+<tr><td class="ex-name-cell">Julio (sem 1–2)</td><td class="ex-serie">Nivel 2</td><td class="ex-peso">80–100 contactos</td><td style="color:var(--text-dim);font-size:.82rem;">Altura, reactividad, potencia unilateral básica</td></tr>
+<tr><td class="ex-name-cell">Julio (sem 3–4)</td><td class="ex-serie">Nivel 1–2 TRX/playa</td><td class="ex-peso">60–80 contactos</td><td style="color:var(--text-dim);font-size:.82rem;">Mantener. Sin cajón — saltos en arena/suelo</td></tr>
+<tr><td class="ex-name-cell">Agosto (sem 1–2)</td><td class="ex-serie">Nivel 3</td><td class="ex-peso">100–120 contactos</td><td style="color:var(--text-dim);font-size:.82rem;">Reactividad máxima, unilateral, escalera</td></tr>
+<tr><td class="ex-name-cell">Agosto (sem 3–4)</td><td class="ex-serie">Descarga</td><td class="ex-peso">50–60 contactos</td><td style="color:var(--text-dim);font-size:.82rem;">Mantener calidad, reducir volumen</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ===== EJERCICIOS ===== -->
+<section id="ejercicios" class="section">
+<div class="sec-header">Guía de Ejercicios — Explicación Detallada</div>
+<p style="color:var(--text-dim);margin-bottom:1.2rem;font-size:.86rem;">Cada ejercicio: beneficio para rugby, ejecución paso a paso, dónde lo notas y errores a evitar.</p>
+<div class="ex-filter">
+<button class="filter-btn active" onclick="filterEx('all',this)">Todos</button>
+<button class="filter-btn" onclick="filterEx('fuerza',this)">Fuerza</button>
+<button class="filter-btn" onclick="filterEx('plio',this)">Pliometría</button>
+<button class="filter-btn" onclick="filterEx('velocidad',this)">Velocidad</button>
+<button class="filter-btn" onclick="filterEx('core',this)">Core</button>
+<button class="filter-btn" onclick="filterEx('cuello',this)">Cuello</button>
+<button class="filter-btn" onclick="filterEx('trx',this)">TRX</button>
+<button class="filter-btn" onclick="filterEx('movil',this)">Movilidad</button>
+</div>
+<div class="ex-grid" id="exGrid">
+
+<div class="ex-card" data-cat="fuerza">
+<div class="ex-visual ev-fuerza">🏋️</div>
+<div class="ex-body">
+<div class="ex-name">Goblet Squat</div>
+<span class="ex-tag et-fuerza">Fuerza</span>
+<div class="ex-desc"><strong>Sentadilla de iniciación perfecta.</strong> Aprende el patrón de sentadilla con mancuerna al pecho antes de pasar a barra.</div>
+<div class="ex-section"><strong>🎯 Dónde lo notas:</strong> Cuádriceps (muslos frontales), glúteos, espalda alta estabilizadora.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> Mancuerna a la altura del pecho. Pies a anchura de hombros. Baja hasta que los codos toquen los muslos. Sube empujando el suelo.</div>
+<div class="ex-notice">⚠️ Rodillas NUNCA hacia dentro. Siguen la línea de los pies.</div>
+<a href="https://www.youtube.com/watch?v=BR4tlEE_A98" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="fuerza">
+<div class="ex-visual ev-fuerza">🦵</div>
+<div class="ex-body">
+<div class="ex-name">Sentadilla con Barra</div>
+<span class="ex-tag et-fuerza">Fuerza</span>
+<div class="ex-desc"><strong>El rey de los ejercicios.</strong> Construye la potencia de pierna necesaria para el ruck, el sprint y el cambio de dirección.</div>
+<div class="ex-section"><strong>🎯 Dónde lo notas:</strong> Cuádriceps, glúteos, isquiotibiales, core, espalda lumbar.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> Barra en los trapecios. Rodillas hacia fuera siguiendo los pies. Baja hasta paralelo. Sube explosivo empujando con los talones. Espalda recta siempre.</div>
+<div class="ex-notice">⚠️ Si la espalda se redondea, baja el peso.</div>
+<a href="https://www.youtube.com/watch?v=i7J5h7BJ07g" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="fuerza">
+<div class="ex-visual ev-fuerza">🏗️</div>
+<div class="ex-body">
+<div class="ex-name">RDL — Peso Muerto Rumano</div>
+<span class="ex-tag et-fuerza">Fuerza</span>
+<div class="ex-desc"><strong>Protector de isquiotibiales y potenciador del sprint.</strong> Isquiotibiales fuertes = 50% menos riesgo de desgarro.</div>
+<div class="ex-section"><strong>🎯 Dónde lo notas:</strong> Isquiotibiales (parte posterior del muslo), glúteos, espalda lumbar.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> Empuja las caderas hacia atrás bajando la barra pegada a las piernas. Estiramiento en la parte posterior del muslo. Vuelve apretando glúteos.</div>
+<div class="ex-notice">⚠️ La espalda NO se redondea nunca.</div>
+<a href="https://www.youtube.com/watch?v=68DCrZYEtus" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="fuerza">
+<div class="ex-visual ev-fuerza">🍑</div>
+<div class="ex-body">
+<div class="ex-name">Hip Thrust con Barra</div>
+<span class="ex-tag et-fuerza">Fuerza</span>
+<div class="ex-desc"><strong>El ejercicio de glúteos más importante del rugby.</strong> Directamente relacionado con la potencia en el sprint y la posición baja en el ruck.</div>
+<div class="ex-section"><strong>🎯 Dónde lo notas:</strong> Glúteos, isquiotibiales, core.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> Espalda en banco a nivel de omóplatos. Barra sobre caderas. Empuja caderas hasta línea recta rodillas-hombros. Aprieta glúteos 1 seg. Baja despacio.</div>
+<div class="ex-notice">⚠️ No hiperextiendas la espalda baja.</div>
+<a href="https://www.youtube.com/shorts/7B4pSZhzkYY" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="fuerza">
+<div class="ex-visual ev-fuerza">💪</div>
+<div class="ex-body">
+<div class="ex-name">Press Banca con Barra</div>
+<span class="ex-tag et-fuerza">Fuerza</span>
+<div class="ex-desc"><strong>Fuerza de empuje.</strong> Fundamental para resistir el tackle y el contacto en el maul.</div>
+<div class="ex-section"><strong>🎯 Dónde lo notas:</strong> Pectoral, deltoides anteriores, tríceps.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> Barra cae sobre parte baja del pecho. Codos a 45–75°. Empuja explosivo. Baja 3 segundos. Pies en el suelo, espalda neutra.</div>
+<div class="ex-notice">⚠️ Nunca arquear excessivamente la espalda.</div>
+<a href="https://www.youtube.com/watch?v=uRyOpJkStSI" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="fuerza">
+<div class="ex-visual ev-fuerza">⚡</div>
+<div class="ex-body">
+<div class="ex-name">Remo con Barra</div>
+<span class="ex-tag et-fuerza">Fuerza</span>
+<div class="ex-desc"><strong>Espalda fuerte = defensa potente.</strong> Construye la musculatura necesaria para tirar en el maul y resistir el tackle.</div>
+<div class="ex-section"><strong>🎯 Dónde lo notas:</strong> Dorsal ancho, romboides, bíceps.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> Torso a 45°, espalda recta. Tira la barra hacia el ombligo. Codos atrás y pegados al cuerpo. No balancees el torso.</div>
+<a href="https://www.youtube.com/watch?v=qGxSGldH1l8" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="fuerza">
+<div class="ex-visual ev-fuerza">🚶</div>
+<div class="ex-body">
+<div class="ex-name">Paseo del Granjero</div>
+<span class="ex-tag et-fuerza">Agarre / Core</span>
+<div class="ex-desc"><strong>Fuerza de agarre y core en carga.</strong> El agarre potente es clave para atrapar el balón y en la disputa.</div>
+<div class="ex-section"><strong>🎯 Dónde lo notas:</strong> Antebrazos, trapecios, core, glúteos.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> Peso máximo posible en cada mano. Camina 30m con cuerpo recto, hombros atrás, core apretado. Si te inclinás, el peso es excesivo.</div>
+<a href="https://www.youtube.com/watch?v=fG6rLchLpuU" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="velocidad">
+<div class="ex-visual ev-velocidad">🦔</div>
+<div class="ex-body">
+<div class="ex-name">Nordic Curl</div>
+<span class="ex-tag et-velocidad">Prevención</span>
+<div class="ex-desc"><strong>Reduce un 50% el riesgo de desgarro de isquiotibiales.</strong> Imprescindible para el 9/10 que hace muchos sprints.</div>
+<div class="ex-section"><strong>🎯 Dónde lo notas:</strong> Isquiotibiales al máximo estiramiento.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> De rodillas con pies sujetos. Baja lo más lento posible hacia el suelo. Cuando no aguantes, apóyate en las manos. Sube empujando. Con 3–5 reps lentas es suficiente al inicio.</div>
+<a href="https://www.youtube.com/watch?v=dBF0m_7tB0E" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="plio">
+<div class="ex-visual ev-plio">📦</div>
+<div class="ex-body">
+<div class="ex-name">Box Jump</div>
+<span class="ex-tag et-plio">Pliometría</span>
+<div class="ex-desc"><strong>Potencia explosiva = arranque en el break.</strong> Recluta fibras musculares rápidas para los primeros 5 metros.</div>
+<div class="ex-section"><strong>🎯 Dónde lo notas:</strong> Cuádriceps, glúteos y pantorrillas en el despegue.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> CMJ, explosión, aterriza suave con rodillas flexionadas encima del cajón. Baja caminando. 90 seg de descanso entre saltos.</div>
+<div class="ex-notice">⚠️ La calidad importa más que la cantidad.</div>
+<a href="https://www.youtube.com/watch?v=bbFEYR3i8JU" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="plio">
+<div class="ex-visual ev-plio">📤</div>
+<div class="ex-body">
+<div class="ex-name">Depth Jump</div>
+<span class="ex-tag et-plio">Pliometría</span>
+<div class="ex-desc"><strong>El más reactivo.</strong> Tiempo de contacto mínimo — enseña al músculo a reutilizar energía elástica como un resorte.</div>
+<div class="ex-section"><strong>🎯 Dónde lo notas:</strong> Todo el tren inferior. El rebote se siente en pantorrillas y cuádriceps.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> Baja del cajón (no saltes). Al tocar suelo, rebota inmediatamente hacia arriba. Mínimo tiempo en el suelo.</div>
+<a href="https://www.youtube.com/watch?v=5r1wW6tFWt4" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="plio">
+<div class="ex-visual ev-plio">➡️</div>
+<div class="ex-body">
+<div class="ex-name">Broad Jump</div>
+<span class="ex-tag et-plio">Pliometría</span>
+<div class="ex-desc"><strong>Potencia horizontal.</strong> El mejor predictor del rendimiento en los primeros metros del sprint.</div>
+<div class="ex-section"><strong>🎯 Dónde lo notas:</strong> Glúteos y cuádriceps en el despegue. Isquiotibiales absorbiendo el aterrizaje.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> CMJ + proyección horizontal. Aterriza equilibrado. Mide la distancia para registrar progresión.</div>
+<a href="https://www.youtube.com/watch?v=f7HYgpS2hR4" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="velocidad">
+<div class="ex-visual ev-velocidad">⚡</div>
+<div class="ex-body">
+<div class="ex-name">Sprint 20m — Técnica de Arranque</div>
+<span class="ex-tag et-velocidad">Velocidad</span>
+<div class="ex-desc"><strong>El sprint es una habilidad, no solo condición.</strong> Aprende a arrancar en la posición correcta para que los primeros 5 metros sean explosivos.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> Pie dominante adelantado, rodillas flexionadas, torso inclinado. Primeros pasos cortos y hacia adelante. A partir del paso 6–8 el cuerpo se endereza. Brazos en 90° adelante-atrás.</div>
+<div class="ex-notice">⚠️ Recuperación de 90" entre sprints. Si estás cansado, entrenas el patrón mal.</div>
+<a href="https://www.youtube.com/watch?v=Nb6-4VlgHcM" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="core">
+<div class="ex-visual ev-core">🌀</div>
+<div class="ex-body">
+<div class="ex-name">Pallof Press con Gomas</div>
+<span class="ex-tag et-core">Core</span>
+<div class="ex-desc"><strong>Core del 9/10.</strong> Cuando pasas, tacklas o entras al ruck, tu core trabaja en anti-rotación bajo carga asimétrica.</div>
+<div class="ex-section"><strong>🎯 Dónde lo notas:</strong> Oblicuos, transverso abdominal.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> Goma anclada lateral. Empuja las manos al frente sin que el torso gire. Aguanta 1–2 seg. El objetivo es NO rotar.</div>
+<a href="https://www.youtube.com/watch?v=sd5hNLEqWSw" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="core">
+<div class="ex-visual ev-core">⚽</div>
+<div class="ex-body">
+<div class="ex-name">Lanzamiento Balón Medicinal</div>
+<span class="ex-tag et-core">Potencia pase</span>
+<div class="ex-desc"><strong>Relacionado directamente con la velocidad de pase.</strong> Desarrolla la cadena cinética completa: pies–core–hombro–muñeca.</div>
+<div class="ex-section"><strong>✅ Lanzamiento lateral:</strong> Igual que el pase de rugby. Pies perpendiculares, transferencia de peso, lanzamiento explosivo.</div>
+<div class="ex-section"><strong>✅ Lanzamiento frontal:</strong> Flexión de rodillas + explosión de piernas + empuje simultáneo.</div>
+<a href="https://www.youtube.com/shorts/PhxzbdElDnM" target="_blank" class="ex-demo-link">▶ Ver frontal</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="cuello">
+<div class="ex-visual ev-cuello">🦺</div>
+<div class="ex-body">
+<div class="ex-name">Isométricos de Cuello</div>
+<span class="ex-tag et-cuello">Cuello</span>
+<div class="ex-desc"><strong>Obligatorio para jugar con tackle.</strong> Reduce el riesgo de conmoción y protege la columna cervical en el contacto.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> Mano plana en frente/nuca/lateral. Empuja suavemente mientras el cuello RESISTE sin moverse. 10 segundos. 4 direcciones. Fuerza suave, nunca máxima.</div>
+<div class="ex-notice">⚠️ Sin dolor nunca. El cuello es delicado.</div>
+<a href="https://www.youtube.com/watch?v=nKFW-NxVNBI" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="trx">
+<div class="ex-visual ev-trx">🟣</div>
+<div class="ex-body">
+<div class="ex-name">TRX Remo Invertido</div>
+<span class="ex-tag et-trx">TRX</span>
+<div class="ex-desc"><strong>Remo de espalda sin barra.</strong> Perfecto para vacaciones.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> Cuerpo en diagonal hacia atrás, rígido. Tira del pecho hacia las manos juntando omóplatos. Más horizontal = más difícil.</div>
+<a href="https://www.youtube.com/shorts/uWrPwGUHPGE" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="movil">
+<div class="ex-visual ev-movil">🔄</div>
+<div class="ex-body">
+<div class="ex-name">Zancada con Rotación</div>
+<span class="ex-tag et-movil">Movilidad</span>
+<div class="ex-desc"><strong>El ejercicio de movilidad más completo para un rugbista.</strong> Activa cadera, columna torácica y hombros simultáneamente.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> Zancada adelante. Pie junto a la mano del mismo lado. Rota el torso y eleva el brazo hacia el techo. Mira el dedo. 6 c/lado.</div>
+<a href="https://www.youtube.com/watch?v=EiRC80FJbEU" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="movil">
+<div class="ex-visual ev-movil">🌍</div>
+<div class="ex-body">
+<div class="ex-name">World's Greatest Stretch</div>
+<span class="ex-tag et-movil">Movilidad</span>
+<div class="ex-desc"><strong>El ejercicio de movilidad más completo que existe.</strong> Cadera, isquiotibiales, columna torácica y hombros en un solo movimiento.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> Zancada baja. Mano interna en el suelo. Codo al tobillo, luego mano al techo. 4 reps c/lado, con respiración.</div>
+<a href="https://www.youtube.com/watch?v=DcGe0TBK8rg" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+<div class="ex-card" data-cat="velocidad">
+<div class="ex-visual ev-velocidad">⚙️</div>
+<div class="ex-body">
+<div class="ex-name">Dril en "Z" — Corte 45°</div>
+<span class="ex-tag et-velocidad">Agilidad</span>
+<div class="ex-desc"><strong>El corte a 45° es el movimiento más usado por el 9/10.</strong> Entrena exactamente el cambio de dirección explosivo con aceleración.</div>
+<div class="ex-section"><strong>✅ Ejecución:</strong> 5m recto, corte 45° derecha, 5m, corte 45° izquierda. El pie de freno se planta perpendicular. Rodillas flexionadas en el corte. Acelera en cada dirección.</div>
+<a href="https://www.youtube.com/watch?v=EIy6jCv7ebw" target="_blank" class="ex-demo-link">▶ Ver demo</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ===== TÉCNICA ===== -->
+<section id="tecnica" class="section">
+<div class="sec-header">Técnica de Gimnasio</div>
+<div class="alert"><strong>🎯 La técnica ES el entrenamiento</strong> A los 14 años aprender a moverte bien es igual de importante que levantar peso. Un movimiento mal aprendido ahora te perseguirá años. Uno bien aprendido te da base para toda la carrera.</div>
+
+<div class="tecnica-card">
+<div class="tecnica-header" onclick="toggleTec(this)">
+<div><div class="tecnica-title">REGLA #1 — La Columna Neutra</div><div class="tecnica-subtitle">La regla más importante de todo el gimnasio</div></div>
+<span class="fase-chevron">▼</span>
+</div>
+<div class="tecnica-body">
+<ol class="step-list">
+<li>La columna tiene curvas naturales. Esas curvas son tu posición neutra — mantenlas en cada ejercicio.</li>
+<li>En sentadilla, remo y peso muerto: la espalda NUNCA se redondea. Si se redondea, el peso es excesivo.</li>
+<li>Comprobación: pon la mano en el hueco de la espalda baja. Ese hueco debe existir durante el ejercicio.</li>
+<li>Si el hueco desaparece: PARA. Baja el peso o haz menos repeticiones.</li>
+</ol>
+</div>
+</div>
+
+<div class="tecnica-card">
+<div class="tecnica-header" onclick="toggleTec(this)">
+<div><div class="tecnica-title">REGLA #2 — Las Rodillas</div><div class="tecnica-subtitle">La articulación más lesionada en deportistas jóvenes</div></div>
+<span class="fase-chevron">▼</span>
+</div>
+<div class="tecnica-body">
+<ol class="step-list">
+<li>En sentadillas y zancadas: las rodillas SIEMPRE siguen la línea de los pies. Ni hacia dentro ni exagerado hacia fuera.</li>
+<li>El "colapso de rodilla" al subir de la sentadilla es el error más común y peligroso. Si lo ves: baja el peso.</li>
+<li>Para evitarlo: piensa en "empujar las rodillas hacia fuera" al subir. Activa los glúteos correctamente.</li>
+<li>En sprints y aterrizajes de salto: nunca con piernas rectas. Siempre rodillas flexionadas al aterrizar.</li>
+</ol>
+<div class="alert alert-red" style="margin-top:12px;"><strong>🚨 Dolor agudo en rodilla = parar inmediatamente.</strong> El ardor muscular es normal. El dolor articular no lo es.</div>
+</div>
+</div>
+
+<div class="tecnica-card">
+<div class="tecnica-header" onclick="toggleTec(this)">
+<div><div class="tecnica-title">REGLA #3 — La Respiración</div><div class="tecnica-subtitle">El detalle que multiplica la fuerza y protege la espalda</div></div>
+<span class="fase-chevron">▼</span>
+</div>
+<div class="tecnica-body">
+<ol class="step-list">
+<li>En ejercicios pesados (sentadilla, press, remo): coge aire ANTES de bajar. Aguárdalo durante el movimiento. Suéltalo al final de la subida.</li>
+<li>Esto crea presión intraabdominal que protege la columna como un corsé natural (maniobra de Valsalva).</li>
+<li>En ejercicios ligeros o alta repetición: exhala en el esfuerzo (al subir), inhala al bajar.</li>
+<li>NUNCA aguantes el aire varios segundos seguidos — puede dar mareos.</li>
+</ol>
+</div>
+</div>
+
+<div class="tecnica-card">
+<div class="tecnica-header" onclick="toggleTec(this)">
+<div><div class="tecnica-title">REGLA #4 — El Core Siempre Activo</div><div class="tecnica-subtitle">Tu faja natural — siempre encendida</div></div>
+<span class="fase-chevron">▼</span>
+</div>
+<div class="tecnica-body">
+<ol class="step-list">
+<li>El core es todos los músculos que rodean el tronco: abdominales, oblicuos, espalda baja, glúteos.</li>
+<li>En TODOS los ejercicios de pie o sentados: core "encendido". No tensado al máximo, pero sí activo.</li>
+<li>Cómo activarlo: imagina que alguien te va a dar un puñetazo suave en el estómago. Esa tensión leve es la activación.</li>
+<li>Si en algún momento la posición se desmorona: para, descansa 10 seg y continúa.</li>
+</ol>
+</div>
+</div>
+
+<div class="tecnica-card">
+<div class="tecnica-header" onclick="toggleTec(this)">
+<div><div class="tecnica-title">REGLA #5 — Cuánto Peso Usar</div><div class="tecnica-subtitle">Especialmente para quien empieza</div></div>
+<span class="fase-chevron">▼</span>
+</div>
+<div class="tecnica-body">
+<ol class="step-list">
+<li>Primera semana: siempre el peso mínimo indicado o menos. El objetivo es aprender el movimiento.</li>
+<li>Regla de las últimas 2 reps: si son fáciles con técnica perfecta, puedes subir 2.5–5 kg en la siguiente sesión.</li>
+<li>Regla de la técnica: si en cualquier repetición la técnica falla, baja el peso. Sin excepción.</li>
+<li>Descanso entre series: 90 seg para fuerza pesada. 60 seg para ejercicios de asistencia. Usa el cronómetro del móvil.</li>
+</ol>
+<div class="alert alert-green" style="margin-top:12px;"><strong>📱 Grábate de lado una vez a la semana</strong> haciendo la sentadilla. Comparar con vídeos de referencia es la herramienta de corrección más potente que existe.</div>
+</div>
+</div>
+
+</section>
+
+<!-- ===== NUTRICIÓN ===== -->
+<section id="nutricion" class="section">
+<div class="sec-header">Combustible · Plan Nutricional</div>
+<div class="alert"><strong>⚠️ A los 14 años hay que comer más, no menos.</strong> El cuerpo está en pleno desarrollo. Con 55 kg y este nivel de actividad necesitas comer bien y en cantidad suficiente para crecer, entrenar y recuperarte.</div>
+<div class="nutri-grid">
+<div class="nutri-card"><div class="nutri-icon">⚡</div><div class="nutri-num">2800–3000</div><div class="nutri-title">kcal / día</div><div class="nutri-text">En días de entreno intenso.</div></div>
+<div class="nutri-card"><div class="nutri-icon">🥩</div><div class="nutri-num">110–120g</div><div class="nutri-title">Proteína</div><div class="nutri-text">~2g/kg. Huevos, pollo, carne, pescado, lácteos.</div></div>
+<div class="nutri-card"><div class="nutri-icon">🍚</div><div class="nutri-num">350–400g</div><div class="nutri-title">Carbohidratos</div><div class="nutri-text">Arroz, pasta, pan, avena, frutas, patatas.</div></div>
+<div class="nutri-card"><div class="nutri-icon">🫙</div><div class="nutri-num">80–95g</div><div class="nutri-title">Grasas</div><div class="nutri-text">AOVE, aguacate, frutos secos, pescado azul.</div></div>
+</div>
+<div class="alert alert-green"><strong>🍳 Desayuno todos los días con huevos</strong> Revueltos, fritos, tortilla — siempre. Los huevos son la fuente de proteína más completa. 2–3 huevos + carbohidratos es el punto de partida para cualquier día de entrenamiento.</div>
+<div class="sec-header">Menú semanal de ejemplo</div>
+<div class="menu-grid">
+<div class="menu-day"><div class="menu-day-header">Lunes</div><div class="menu-day-body"><strong>Comida:</strong> Lentejas con arroz y pimentón.<br><strong>Cena:</strong> Tacos de pollo con aguacate y salsa de yogur.</div></div>
+<div class="menu-day"><div class="menu-day-header">Martes</div><div class="menu-day-body"><strong>Comida:</strong> Pasta integral con carne picada y salsa picante.<br><strong>Cena:</strong> Quesadillas con queso y pico de gallo.</div></div>
+<div class="menu-day"><div class="menu-day-header">Miércoles</div><div class="menu-day-body"><strong>Comida:</strong> Garbanzos con espinacas y bacalao.<br><strong>Cena:</strong> Burritos de ternera con queso y frijoles.</div></div>
+<div class="menu-day"><div class="menu-day-header">Jueves</div><div class="menu-day-body"><strong>Comida:</strong> Arroz a la cubana con 2 huevos fritos.<br><strong>Cena:</strong> Nuggets de pollo caseros con patatas.</div></div>
+<div class="menu-day"><div class="menu-day-header">Viernes</div><div class="menu-day-body"><strong>Comida:</strong> Albóndigas en salsa o cocido madrileño.<br><strong>Cena:</strong> Pizza casera con masa fina y salami.</div></div>
+<div class="menu-day"><div class="menu-day-header">Sábado</div><div class="menu-day-body"><strong>Comida:</strong> Paella o arroz al horno.<br><strong>Cena:</strong> Hamburguesa de vacuno con queso cheddar.</div></div>
+<div class="menu-day"><div class="menu-day-header">Domingo</div><div class="menu-day-body"><strong>Comida:</strong> Asado de pollo o ternera con patatas.<br><strong>Cena:</strong> Wrap de atún y huevo con salsa de aguacate.</div></div>
+</div>
+<div class="sec-header">Salsas caseras fáciles</div>
+<div class="salsa-grid">
+<div class="salsa-card"><div class="salsa-name">🥑 Mayo-Aguacate</div><div class="salsa-text">1 aguacate maduro + chorrito de AOVE + ajo en polvo + sal. Triturar hasta crema.</div></div>
+<div class="salsa-card"><div class="salsa-name">🌶️ Crema de Chipotle</div><div class="salsa-text">Yogur griego natural + pimentón picante o chile chipotle en polvo. Mezclar bien.</div></div>
+<div class="salsa-card"><div class="salsa-name">🧀 Salsa de Queso</div><div class="salsa-text">Queso crema fundido al microondas con leche, mozzarella rallada y copos de chile.</div></div>
+</div>
+<div class="two-col">
+<div class="card"><div class="card-title">⚡ Antes del entreno</div><p><strong>2h antes:</strong> comida normal (carbos + proteína).</p><p><strong>30–60 min antes:</strong> snack ligero si hay hambre: plátano, tostada con miel, dátiles.</p><p>Nunca en ayunas en fuerza o velocidad.</p></div>
+<div class="card"><div class="card-title">🔋 Después del entreno</div><p><strong>Primeros 30–60 min:</strong> proteína + carbos. Batido leche+plátano, arroz con atún, tortilla con pan.</p><p>Sin esta comida el entrenamiento rinde mucho menos.</p></div>
+</div>
+<div class="card"><div class="card-title">💧 Hidratación</div><p><strong>2.5–3 litros de agua al día</strong> en verano. En entrenos de más de 60 min añade una pizca de sal o bebida isotónica.</p></div>
+<div class="alert alert-red"><strong>💊 Sin suplementos</strong> Con 14 años NO hacen falta. Ni proteína en polvo, ni creatina. Si comes bien tienes todo. Cualquier producto que promete resultados rápidos a tu edad es innecesario o dañino para tu desarrollo hormonal.</div>
+</section>
+
+<!-- ===== SALUD ===== -->
+<section id="salud" class="section">
+<div class="sec-header">Salud, Recuperación y Prevención</div>
+<div class="alert alert-red"><strong>🚨 Señales de sobreentrenamiento</strong> Fatiga extrema, insomnio, pérdida de apetito, bajo rendimiento, irritabilidad. Si aparecen dos o más: descansa 2–3 días completos y consulta con el preparador o médico.</div>
+<div class="two-col">
+<div class="card">
+<div class="card-title">Recuperación activa diaria</div>
+<p>💤 <strong>Dormir 9–10 horas.</strong> Durante el sueño se libera hormona del crecimiento que repara los músculos.</p>
+<p>🌀 <strong>Foam roller</strong> en muslos y espalda después de cada sesión.</p>
+<p>🚿 <strong>Baños de contraste:</strong> agua caliente 2 min → fría 1 min × 3.</p>
+<p>🧘 <strong>Estiramientos suaves</strong> 8–10 min después de cada sesión.</p>
+</div>
+<div class="card">
+<div class="card-title">Prevención de lesiones</div>
+<p>✅ Movilidad articular dinámica SIEMPRE antes de entrenar</p>
+<p>✅ <strong>Nordic Curl</strong> semanal: −50% riesgo desgarro isquiotibiales</p>
+<p>✅ <strong>Isométricos de cuello</strong> semanales: protección cervical en tackle</p>
+<p>✅ <strong>Pigeon Pose</strong> y estiramientos de cadera diarios</p>
+<p>✅ Aterrizajes de pliometría: silenciosos, rodillas flexionadas siempre</p>
+</div>
+</div>
+<div class="sec-header">Checklist semanal</div>
+<div class="card">
+<ul class="checklist">
+<li><span class="chk">✓</span>Dormir 9–10h al menos 6 noches</li>
+<li><span class="chk">✓</span>Beber 2.5L de agua diarios</li>
+<li><span class="chk">✓</span>110g de proteína al día</li>
+<li><span class="chk">✓</span>Movilidad articular dinámica antes de CADA sesión</li>
+<li><span class="chk">✓</span>Estiramientos de flexibilidad después de CADA sesión</li>
+<li><span class="chk">✓</span>Completar las sesiones de pliometría programadas</li>
+<li><span class="chk">✓</span>Nordic Curl en la sesión de fuerza inferior</li>
+<li><span class="chk">✓</span>Isométricos de cuello en la sesión de fuerza superior</li>
+<li><span class="chk">✓</span>Al menos un día de descanso total</li>
+</ul>
+</div>
+<div class="alert alert-green"><strong>💬 Confía en el proceso</strong> La Selección de Madrid campeona de España no se hace en un verano. Pero un verano bien hecho pone las bases de todo lo que viene. Septiembre llega.</div>
+</section>
+
+</div><!-- .main -->
+
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleFase(h){
+  var b=h.nextElementSibling;
+  var o=b.classList.contains('open');
+  b.classList.toggle('open',!o);
+  h.classList.toggle('open',!o);
+}
+function toggleTec(h){
+  var b=h.nextElementSibling;
+  var o=b.classList.contains('open');
+  b.classList.toggle('open',!o);
+  h.classList.toggle('open',!o);
+}
+function filterEx(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.ex-card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+  });
+}
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.xp-fill').forEach(function(bar){
+    var w=bar.style.width;
+    bar.style.width='0';
+    setTimeout(function(){bar.style.transition='width 1.2s ease';bar.style.width=w;},300);
+  });
+});
+</script>
+</body>
+</html>
